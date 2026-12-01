@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ігри для команди — онлайн-тімбілдинги</title>
+<meta name="description" content="Онлайн-ігри для команд у Google Meet: телефон у кожного, спільний екран, жодних презентацій.">
+<meta property="og:title" content="Ігри для команди">
+<meta property="og:description" content="Онлайн-тімбілдинги для Google Meet: телефон у кожного, спільний екран.">
+<meta property="og:image" content="https://kruda-cmd.github.io/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#121a33; --card:#151e3a; --line:rgba(255,255,255,.09);
+    --text:#f3f1ea; --muted:#a9b0c7; --gold:#ffc65c; --coral:#ff7a6b; --mint:#5fe0b5; --sky:#7fb4ff;
+    --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Unbounded',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:radial-gradient(1100px 600px at 85% -10%,rgba(255,198,92,.13),transparent 60%),
+               radial-gradient(900px 600px at -10% 20%,rgba(127,180,255,.12),transparent 60%),
+               radial-gradient(800px 500px at 50% 110%,rgba(255,122,107,.10),transparent 60%),var(--bg)}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+  /* шапка */
+  header{padding:72px 0 28px;position:relative}
+  .lock{position:absolute;top:22px;right:24px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:18px;display:grid;place-items:center;transition:.2s}
+  .lock:hover{background:rgba(255,255,255,.1)}
+  .lock.on{border-color:var(--mint);box-shadow:0 0 0 4px rgba(95,224,181,.15)}
+  .kicker{display:inline-flex;gap:8px;align-items:center;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;line-height:1.05;margin:18px 0 18px;letter-spacing:-.02em;max-width:900px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(17px,1.8vw,21px);color:var(--muted);max-width:820px;font-weight:300}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .fact{font-size:15px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text)}
+
+  /* фільтри */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 22px}
+  .filters button{font-size:16px;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);transition:.2s}
+  .filters button:hover{color:var(--text)}
+  .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:600}
+
+  /* картки */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:26px;padding-bottom:80px}
+  .card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;text-align:left;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
+  .card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .cover{aspect-ratio:16/10;position:relative;overflow:hidden;background:#1b2448}
+  .cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .cover img{transform:scale(1.05)}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,16,32,.85))}
+  .play{position:absolute;z-index:2;left:16px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+  .play i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-style:normal;font-size:12px;padding-left:2px}
+  .soon{position:absolute;z-index:2;left:16px;bottom:16px;font-size:14px;color:var(--muted);background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px}
+  .badge{position:absolute;z-index:2;top:14px;left:14px;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px)}
+  .badge.together{background:rgba(95,224,181,.9);color:#062b1f}
+  .badge.teams{background:rgba(255,198,92,.92);color:#3a2500}
+  .ny{position:absolute;z-index:2;top:14px;right:14px;font-size:13px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+  .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .body h3{font-size:24px;font-weight:700;line-height:1.2}
+  .body p{font-size:16px;color:var(--muted);font-weight:300}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .meta span{font-size:14px;padding:7px 12px;border-radius:8px;background:rgba(255,255,255,.05);color:var(--text)}
+  .host{display:none}
+  body.admin .host{display:flex}
+  .card .host{position:absolute;z-index:3;top:14px;right:14px;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--mint);color:#062b1f;font-weight:600}
+  body.admin .card .ny{display:none}
+
+  /* обкладинка «Космосу» без картинки */
+  .kosmos-cover{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#3b2a7a 0%,#141a3f 45%,#070a1c 100%)}
+  .kosmos-cover .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 80% 60%,#fff,transparent),radial-gradient(1px 1px at 90% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 20% 85%,#fff,transparent),radial-gradient(1px 1px at 65% 85%,#fff,transparent),radial-gradient(1px 1px at 45% 10%,#fff,transparent);opacity:.8}
+  .kosmos-cover .planet{position:absolute;width:46%;aspect-ratio:1;left:50%;top:52%;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,#9ff0ff 0%,#2fa5d8 22%,#1e5fb0 45%,#0d2a66 75%,#06122e 100%);box-shadow:inset -22px -14px 40px rgba(0,0,0,.55),0 0 60px rgba(95,180,255,.35);overflow:hidden;animation:spin 30s linear infinite}
+  .kosmos-cover .planet::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 30% 18% at 30% 40%,#5ccf7e 60%,transparent 62%),radial-gradient(ellipse 22% 26% at 66% 62%,#4bb86a 60%,transparent 62%),radial-gradient(ellipse 16% 10% at 55% 25%,#e9d39a 60%,transparent 62%);opacity:.9}
+  .kosmos-cover .ring{position:absolute;width:74%;height:16%;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-14deg);border-radius:50%;border:3px solid rgba(255,198,92,.55);border-top-color:transparent}
+  @keyframes spin{to{filter:hue-rotate(25deg)}}
+
+  /* вікно гри */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto;background:rgba(5,8,18,.82);backdrop-filter:blur(10px)}
+  .modal.open{display:flex;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{width:min(1100px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:28px;overflow:hidden;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rise{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+  .stage{position:relative;background:#000;aspect-ratio:16/9}
+  .stage video,.stage img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  .stage .kosmos-cover{border-radius:0}
+  .x{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.55);font-size:20px;backdrop-filter:blur(6px)}
+  .x:hover{background:rgba(0,0,0,.8)}
+  .thumbs{display:flex;gap:10px;padding:14px 24px 0;overflow-x:auto}
+  .thumbs button{flex:0 0 auto;width:120px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;background:#000;opacity:.65;transition:.2s;position:relative}
+  .thumbs button.on{border-color:var(--gold);opacity:1}
+  .thumbs button:hover{opacity:1}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  .thumbs .v{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;background:rgba(0,0,0,.35)}
+  .info{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;padding:26px 30px 32px}
+  .info h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.15;margin:10px 0 14px}
+  .info .tag{font-size:18px;color:var(--gold);font-weight:400;margin-bottom:18px}
+  .info p.a{font-size:17px;color:var(--muted);font-weight:300;margin-bottom:12px}
+  .side h4{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:6px 0 12px}
+  .side ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+  .side li{font-size:16px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+  .stat{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .stat b{display:block;font-size:20px;font-weight:700}
+  .stat small{font-size:13px;color:var(--muted)}
+  .links{display:none;margin-top:4px;padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(95,224,181,.12),rgba(95,224,181,.04));border:1px solid rgba(95,224,181,.35)}
+  body.admin .links{display:block}
+  .links h4{color:var(--mint)}
+  .links .btns{display:flex;flex-direction:column;gap:8px}
+  .links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-size:16px;padding:11px 14px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);transition:.15s}
+  .links a:hover{background:rgba(0,0,0,.45);border-color:var(--mint)}
+  .links a::after{content:"↗";color:var(--muted)}
+  .qrbtn{margin-top:10px;width:100%;font-size:15px;padding:11px;border-radius:12px;border:1px dashed rgba(95,224,181,.5);background:transparent}
+  .qr{display:none;margin-top:12px;padding:14px;background:#fff;border-radius:14px;justify-content:center}
+  .qr.on{display:flex}
+
+  /* вхід ведучої */
+  .login{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(5,8,18,.85);backdrop-filter:blur(10px);padding:16px}
+  .login.open{display:grid}
+  .login form{width:min(420px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:30px}
+  .login h3{font-size:20px;margin-bottom:8px}
+  .login p{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:18px}
+  .login input{width:100%;font-family:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--text);outline:none}
+  .login input:focus{border-color:var(--gold)}
+  .login .row{display:flex;gap:10px;margin-top:16px}
+  .login .row button{flex:1;font-size:14px;padding:13px;border-radius:14px;border:1px solid var(--line);background:transparent}
+  .login .row button[type=submit]{background:var(--gold);color:#2b1c00;border-color:var(--gold);font-weight:700}
+  .login .err{color:var(--coral);font-size:12px;margin-top:10px;min-height:18px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;font-size:13px;padding:12px 18px;border-radius:999px;background:var(--text);color:var(--bg);transition:.3s;pointer-events:none}
+  .toast.on{opacity:1;transform:translateX(-50%)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px;font-weight:300}
+
+  @media (max-width:820px){
+    header{padding-top:64px}
+    .grid{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .info{grid-template-columns:1fr;padding:22px 20px 26px;gap:18px}
+    .thumbs{padding:12px 16px 0}
+    .modal{padding:0}
+    .sheet{border-radius:0;min-height:100vh}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="lock" id="lockBtn" title="Вхід для ведучої" aria-label="Вхід для ведучої">🔒</button>
+    <div class="kicker">🎲 Онлайн-тімбілдинги</div>
+    <h1>Ігри, які <em>збирають команду</em></h1>
+    <p class="lead">Ми робимо власні ігри для команд у Google Meet. Учасники грають зі своїх телефонів, усе відбувається на спільному екрані, і жодних презентацій. Оберіть гру, щоб подивитися, як вона проходить.</p>
+    <div class="facts">
+      <span class="fact">📱 Вхід через QR-код</span>
+      <span class="fact">🖥️ Спільний екран у Meet</span>
+      <span class="fact">🎮 Пульт ведучої на телефоні</span>
+      <span class="fact">🎵 Своя музика й ілюстрації</span>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters">
+    <button data-f="all" class="on">Усі ігри</button>
+    <button data-f="together">🤝 Уся команда разом</button>
+    <button data-f="teams">🏆 Змагання команд</button>
+    <button data-f="newyear">🎄 Новорічні</button>
+  </nav>
+
+  <main class="grid" id="grid"></main>
+</div>
+<footer><div class="wrap">Ігри для команди · зроблено з любов'ю до командних віклі</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="login" id="login">
+  <form id="loginForm" autocomplete="off">
+    <h3>🔑 Режим ведучої</h3>
+    <p>Введіть пароль, щоб побачити посилання для запуску ігор. На цьому пристрої його не доведеться вводити знову.</p>
+    <input type="password" id="pw" placeholder="Пароль" autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <div class="row"><button type="button" id="cancel">Скасувати</button><button type="submit">Увійти</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const GAMES = [{"id":"island","title":"Острів. Сигнал SOS","tagline":"Круїз Карибами пішов не за планом. Уся команда разом виживає на безлюдному острові й подає сигнал SOS.","mode":"together","season":"any","people":"5–40","minutes":"60–90","format":"Сайт + телефони","cover":"island_found.jpg","gallery":["island_party.jpg","island_storm.jpg","island_map.jpg","island_council.jpg"],"video":"island.mp4","about":["Вечірка на лайнері, шторм — і команда прокидається на острові. Кожен грає зі свого телефона, а всі події видно на спільному екрані в Google Meet.","Разом обираєте, що врятувати з уламків, даєте ім'я племені, відкриваєте сейф з чотирма замками, рятуєтесь від криз і приливу, а у фіналі всі разом натискають SOS.","Програти неможливо: тут немає переможців і переможених, лише одна команда. Наприкінці — спільне фото з аватарами всіх учасників."],"needs":["Google Meet","Телефон у кожного учасника (вхід через QR-код)"]},{"id":"kosmos","title":"Космос у кишені","tagline":"Команда отримує порожню планету і разом будує на ній власний світ — він росте на екрані просто під час гри.","mode":"together","season":"any","people":"10–15","minutes":"60","format":"Сайт + телефони","cover":"","coverStyle":"kosmos","gallery":[],"video":"","about":["Кожен з телефона додає планеті щось своє: ландшафт, назву, місто, закон, суперсилу, свято, слово в послання нащадкам.","Гру з гумором веде бортовий штучний інтелект КОМПА, а команда разом рятує планету від криз.","У фіналі — «Паспорт планети» і особливе звання для кожного учасника."],"needs":["Google Meet","Телефон у кожного учасника (вхід через QR-код)"]},{"id":"advent","title":"Адвент-календар команди","tagline":"Святковий будиночок з віконцями: колесо фортуни обирає учасника, а за кожним віконцем ховається завдання чи сюрприз.","mode":"together","season":"newyear","people":"","minutes":"","format":"Сайт + телефони","cover":"advent_frame.jpg","gallery":[],"video":"advent.mp4","about":["Учасники заходять за QR-кодом з телефона і вписують нікнейм. Колесо фортуни обирає, хто відкриває наступне віконце.","За віконцями — завдання, питання й новорічні сюрпризи для всієї команди. Усі грають разом, без поділу на команди.","Ведуча керує всім з телефона: колесо, віконця, таймер, відповідь, музика."],"needs":["Google Meet або великий екран","Телефони учасників"]},{"id":"christmas","title":"Christmas Around the World","tagline":"Новорічна навколосвітня подорож: екіпажі об'їжджають шість країн, збирають штампи в паспорт і вигадують власну традицію.","mode":"teams","season":"newyear","people":"","minutes":"","format":"Сайт + телефони","cover":"christmas_frame.jpg","gallery":["xmas_japan.jpg","xmas_italy.jpg","xmas_mexico.jpg"],"video":"christmas.mp4","about":["Німеччина, Ісландія, Мексика, Японія, Австралія, Італія: у кожній країні свої новорічні традиції і своє завдання.","За виконані завдання екіпажі отримують Travel Points і штампи в анімований паспорт.","У фіналі кожна команда створює власну новорічну традицію, а всі разом голосують за найкращу."],"needs":["Google Meet","Телефони учасників"]},{"id":"geo","title":"Геодетектив","tagline":"Детективна справа на панорамах Google: команди за доказами вгадують, де опинився фігурант, і закривають справу.","mode":"teams","season":"any","people":"","minutes":"","format":"Сайт","cover":"fon.jpg","gallery":["doshka.jpg"],"video":"geo.mp4","about":["Ведучий відкриває справу, показує панораму Google Street View, а команди вгадують місце.","За правильну відповідь — бали, кожна взята підказка знімає один бал. Знайдені локації прикріплюються на коркову дошку розслідування.","На фінальній локації справу закрито — і видно підсумковий рахунок."],"needs":["Google Meet","Учасників ділять на команди"]},{"id":"factory","title":"The Christmas Factory","tagline":"Новорічна бізнес-гра: команди керують фабрикою Санти, отримують таємні конверти й борються за Чек Санти.","mode":"teams","season":"newyear","people":"","minutes":"75","format":"Дошка Miro","cover":"factory_frame.jpg","gallery":[],"video":"factory.mp4","about":["Новорічна версія гри «CEO на 60 хвилин»: чотири команди, п'ять посад і таємні конверти з несподіваними поворотами.","Команди ухвалюють рішення, захищають свою фабрику і змагаються за Чек Санти.","Уся гра проходить на спільній дошці Miro: 60 хвилин гри і 15 хвилин підсумків."],"needs":["Google Meet","Дошка Miro","4 команди"]},{"id":"kahoot","title":"Різдвяна історія нашої команди","tagline":"Тепла новорічна гра про мрії й побажання: три духи Різдва ведуть команду крізь минуле, теперішнє і майбутнє.","mode":"together","season":"newyear","people":"~11","minutes":"30","format":"Kahoot","cover":"kahoot_frame.jpg","gallery":[],"video":"kahoot.mp4","about":["Дух минулого, дух теперішнього і дух майбутнього: питання про команду, айсбрекери, новорічні факти з різних країн.","Розминка «Покажи на камеру», пісні в перекладі і фінальний «Лист Миколаю на 2027».","Персональні питання збираються заздалегідь з коротких анкет учасників."],"needs":["Google Meet","Kahoot (або Mentimeter як запасний варіант)","Анкети учасників заздалегідь"]},{"id":"petrovych","title":"Що Петрович не помітив?","tagline":"1995 рік, у Петровича все як у людей. Але хтось із 2026-го підкинув йому речі з майбутнього, і команди мають знайти їх першими.","mode":"teams","season":"any","people":"","minutes":"30–40","format":"Дошка Miro","cover":"petr_portrait.jpg","gallery":["petr_kitchen.jpg","petr_garage.jpg","petr_wedding.jpg","petr_dacha.jpg","petr_bath.jpg","petr_train.jpg"],"video":"","about":["Олімпійка, вуса, чай у підстаканнику, стінка з кришталем. Петрович живе спокійно у 1995-му і не помічає, що в його житті з'явилися AirPods, робот-пилосос, поштомат і PlayStation.","20 сцен з життя Петровича: кухня, гараж, дача, базар, весілля, плацкарт. У кожній захована річ з 2026-го, а команди мають 60 секунд, щоб її знайти.","Складна знахідка — 2 бали, середня — 1. Якщо ніхто не знайшов, з'являється підказка. Гра на уважність, сміх і ностальгію за 90-ми."],"needs":["Google Meet","Команди по 3–5 людей"]},{"id":"newspaper","title":"Газета з майбутнього","tagline":"Минуло 50 років. Команди стають редакціями газети 2076 року й верстають першу шпальту з найсерйознішої нісенітниці.","mode":"teams","season":"any","people":"8–16","minutes":"60","format":"Дошка Miro","cover":"news_1.jpg","gallery":["news_7.jpg","news_3.jpg","news_4.jpg","news_2.jpg","news_8.jpg","news_5.jpg"],"video":"newspaper.mp4","about":["Барабан новин дає кожній команді винахід, нове суспільне правило й дивну подію: телепорт для шкарпеток, скасовані понеділки, страйк голубів.","За 25 хвилин команда верстає першу шпальту в Miro: головна новина з фото, «Коротко», прогноз погоди, реклама і цитата дня. Фото — з медіабанку 2076 або згенеровані самими учасниками.","Потім ранковий випуск: газети зачитують тоном дикторів новин, а наприкінці голосування в чотирьох номінаціях і титул «Видання року 2076»."],"needs":["Google Meet з двома кімнатами","Дошка Miro","2 команди по 4–8 людей"]},{"id":"jumanji","title":"Джуманджі","tagline":"Гра почалась — зупинити її не можна. Команда йде стежкою джунглів, кидає кубик і проходить челенджі, небезпеки й дуелі.","mode":"together","season":"any","people":"2–30","minutes":"30–60","format":"Сайт на екрані","cover":"jumanji_cover.jpg","gallery":[],"video":"jumanji.mp4","about":["Кожен учасник отримує випадкову тварину-аватара зі своєю силою і слабким місцем: Лев-Стратег, Сова-Аналітик, Лінивець-Дзен.","Кубик веде стежкою: челенджі на камеру, небезпеки на швидкість, командні завдання, бонуси, що повертають життя.","Два режими: уся команда разом проти джунглів або змагання 2–3 команд з дуелями й диверсіями. Дійдіть до фінішу й крикніть «Джуманджі!»"],"needs":["Google Meet з демонстрацією екрана і звуку"]},{"id":"oracle","title":"Оракул дня","tagline":"Містична колода передбачень: кожен учасник витягує свою карту дня, а іноді випадає рідкісна золота.","mode":"together","season":"any","people":"будь-яка кількість","minutes":"10–20","format":"Сайт на екрані","cover":"oracle_cover.jpg","gallery":[],"video":"oracle.mp4","about":["Тепла розминка на початок зустрічі: на екрані колода карт і легка містична музика.","Ведуча тасує колоду для кожного учасника, карта вилітає, перевертається й показує символ і побажання на день. Карти не повторюються, поки не пройде вся колода.","Приблизно кожна десята карта — рідкісна золота. Усі передбачення живуть у Google-таблиці, їх легко змінити під команду."],"needs":["Google Meet з демонстрацією екрана і звуку"]}];
+const VAULT = {"s":"sxf4vqeoJkPNNfjPLw8etw==","i":"4VdmLZgFjiZirSud","n":250000,"d":"w1FJ75FaqDQS6x6Zl4pM+FeEwK0GS65rQZjsfh9L0I8Pvx/Q+Wj0z4g20lN1P7DiJAL4Z8fHY0vJhx5eEvh9kk8GpBjPNLGHygOYIyKNSdOPEFsB1JgoOT++NurUNYT+MNhBKnSqogefHCDppiGgnzUjglsVbEP3Zx1Gs+hO843GJ3aopcBhx3Y4nlJFirz8Eiu2VMw3rDB0HhqwcaBQu4hZQj7MLXMOHmj4C/t57Tbejiy5WJbtcoVENoVdU/CcJruAkg4iBnwZo/6g+4/kw/CgPLdzbgMRDx3RSXJFck0JpEzafoQ75eW15Hv8CJWM+fuNgBNC8hdMCcn23Z4sIfRxWJwZu9srdq5KOdV5wWShwYpSuyCSw8PVDpCNmSFIpuQ8nN7mOhudecGC8VgK3PdJXLMtoZOvTGVYWeK9RwOVshIkrhsLklSsjPa2XQfj3LrAv6UL+va9fFTS6GkGGxGTi13YOc5Ywmhwm/lX++O/jaMni2A6puI3ILtZMB5xysB//twcX3gKPSK3eXu+HlrwREXwQrhk14GVGvGmPDiiiIVHyFzfu1yWRxf3zpQWzW7HLHfXqOsUO0FBasz9kFVqUuIrDgaZgD7gzxbbrdcOPCroFwSmPx7ybvAmgjaYqgxUBsanV4QUn1apswHX1J8GDbkLKtjUplwLIKIi9bOxhwwXrUNN9SR8hl/4B/jenIu1//DtZrhuvJe7BDQ9hE4KgcByzkA//VjunI3CkFpHJdpDYcBZ5cHNsshdCY+dUCfLfK8jfuox5WIcIpYWZR/SGq8yMfmwvJOo7l5MdXXnVT2APTb5sSxtoVHYzLf1HulKiLE/dE/NjPU4LxBQ2gBKwuPx/UxyhiTowYAUnhRHJuNpqaCtl5mdrxp/PMEC4JAR8usXAHnOoFiEk6nxtFBHTXpLtcq8HFPq+qhrmG7WVbuMUaOxo7DegeWgkmaIuYklWYzZm9DCPZuxc0lSIMmsgj5mifBwCDb0Jyo5fjMb6Eet0navXJivmfEaEasNMCODoIaCaAY7Du6w/GbHV/SsIi6Eyc7sdzrmyhEMtSmxUgXqjuBw3zUp3H0aPAmWZoU0nejuoef9RRIgmWwEYweRdGZKYQuwTfx7t/gQpMRnkdoFkQJXzPnrvn4N356zibeqcdrrNW0NFmtv2Sbftl81vYqMdp0yN1ShQJEkpF6V9ejf8uc810QWCqg/+VITqB7CTBPkwMUpuebGABtx7xwlgcYp4l6srIYEvs4ZqsjFNNnEC8ah3+pv4FakcdgX+Tv4HjjXWUID5vZ5xuzAzve/trlYX21gNRsb6UqplaIa0ggtxEmn8fGbmm4FZNiDrgn/WJubLxlBpTo+MLIyJwP/MAbKztdVBxinqX3l/ZrqYcCjzM3ZUAPiVZlu/B3zwET9bm1m0r67Fyh+w6YKEA0x1rf29lt+14+y1Gk4iR/8/VybPAvtSsHfQRzrA3l7cYJABSh97a10iDq+8eRh+rcEOXaErkKRPHNMUcok6fAM197I+qwxjimkUmo9Pph5j/6hcHwmontlEdjI2cSAEipo52pD0rJsz4zFhgI1hALAIxk3rKIcsWjyGom7lX84Gr7saYWK4KzuAO48pCapHafrhHcySHdAB0ZlxTTTwmAlGzMq25pguhjRpJi3nxiP1SHcqdGMg1WsWVCC8H9usAIxGDHsre3rNjsMMGlxzquKsfNTaXFZz7stxWr/pTVI0wYePDscIZI/d6xoA0wth0WJC/p4VsmbLycsCEpSAQfLcAa5jw1nYAp7TzSUKjIsMDYe+V8JZZUd47x1/NQdcO17qa2GEIx8JkcjY74dMaonzvtmQzV1c5DCdtmgAI2O0UHi2xOGKRNyDfpiSWUuuu668Nfo+5KrNEvqt4egnxpSp6hXa6toa/qMK/FOqRSSwmKGcOAdvoiYbWwwcn+eLXeXgKjp8OZ4eEms6qQ4yNnnc7wQAeJsQldqIt6gSEI0QzGNvxi8aHoKDknShgM3aFZgcdYXJ1MquwVzGxEu4gBNHlj7J8MFbpsSDfAuilwnahjLNRe17vUNHMlcsoAesHPn6/YjabBdTZI8NFR6W8i83+s1VL3fbisTBg5nKq06FRGqkL/OhUQn9PlVApVVNtw98zL8A05ORvGAZkaRfJD3p57tPgmENixEbyrK5ndRkT9QqyJNiU6c9fcz3Goe/MN6zk+Fg2nvRM7zLG7Tn2QdE0PO4rnHr2uCp35cLMCUa1nLWmUonQsm7TzrEypvjWw/nmRefrEbrOYYNGT1q30oM0PRdvoIvS8c8B9ZiElYExwOoyse/2+l54KB2c+Nz9gW5rjBbEas6ZDOe+rDuo7GeEiKqAUIjAxAUJOSdUt5PovibtgCnKlIOzb86twlmZOsmvgF/inOjwo5+m5m2xGfpWtRII41ASo6DI0tK7310bEDFzcRmffinFudnLWx329yquN7fQEXxmaPM1x39SVUiT31K1Utl8MDEJ+bPPYIhbHFcdbyvgDvFLYLOFZVjY9tJIk+wZZtKgjIUhxt9NlP8uh4s6SeZcpeZU7ylVCVH58AFkn4T4iJPH/3IGFriGwqLfvOar2MQGkWeu7L2iDYHwxeiErfZu54rr9Q+VglodBFm2lLChF52lC2rXp59Tmdwa9pnkSGv2+lAhiBcSHslfH5HZqSwjcwmxr0HfKIqCiFAOm2dBvSl9905meJ/xnM/6sP7S1opFRtqTtX+mlG06jctbMx0+zmreCjFRUU2pXGPwKOqulDby3yQbLrwfHZw/0H+IgdmsiL1FInbZ4UQHzIhFmEZkpNTlXxx8vuXCYRwpWSm6c9jvnMmrG025c3gO38UcSZI4Ym6mwhIrCpCRs0Kvr5yX/RttP25yVgqcFOuHmXFW78O66pqBJUF07jV94iEMIqkEb4vr/HT3BsOrIpaH/1DUgEKR6lGcace2qYuPhAyzGrn2cluiLV3eez7UuKoK0f+Jp+Idb/jwcsVIXWrXwcdXmJ3+f6D8uNqI6n6sEPIzm1xk3IUwsJ+AiAHMutAAHIstF2WTfos3tOWOsVKnCIdEzsEcjSeLBxLTIC7Rp/laEf2ncU3IoBJaTasgTC/iuzpMOv54Np/xYwmznNglO7K+bzvhOWC6VjcGeaRnRyg3YwetIRnyoL9b8BnP4nsn59mvsDQMqfDQpJUM7DVMqzgXQ8jDGQ0fshx2wNaXwKQV8ZgXZRnFxuRq619MBOOthgjPrNNOJ+N+1ffpKglFoJPbjRgrHc1UVEA1h11NnAcKeHaNKPyGO25TNN8RBOarYC3wY0dclPj35MBgjhbWgvOUj5CCBK8KQ5A9XwCYaFiPV7UkAo+YWpe0J3j9SerkBij1QUxBlIrC0D9DEXC7ux/g889dJehIIFGjdqo4Nk9cpw6aigpb0pMucfodJEdDCRvYaod2ITgtMi38y/3sGpofjlbJm+s5L30yL18+j1Qev/t5FjONPd3U42aCCyUnAg2wvsQBnpwaBLrIzdCuRtHUN1CdXPwbrYFl/cqRwDYG2dTiqadGX9DvDdOawH8i5Sy37xCtFvtWY26rdK5Qp1Ggp6XbXF38VxB5yFoabk1lkoWAKG3qUbiCEWZ/Cp2oe9aJertcFFC9HUeMe9S4ikkATe8kKHf6F8z7tT5HooGRqaN4fMyf4NQGhSGtvPtnhRnwTE2N+TxiMBeNZ8GUgSsCqcFobg3Ez6Gak6/7u1FgvXLHxrZOiAtfSkhiTHWiNJfKOWBbq2WTHVZ+fD5Q95n0b3RePaJiIJ3Ez+qOXoaRKn/c1CxliaUMYdWs7aF2Xajjmh+PlpLrhPOK2UVkqGnc+KNaJNtMhQENDtZkifYIeFzR8v/w0WW7DmT06GMBDHaCimjClV6r3ta8x2xhXpgoc1k7CooepbxdWw+0ohhqQEBgpcGicULi8EFJVkp5DX7MCeg3AYm5Vffi0HHzuQu6bDVzUeVSvdN/9DySRzvSL8ndjzkBLpjN2dEjtEwzmEtizNBDkkIz4RCl61psgMReUi11OlllmnzcWKFUTwm+HOzbY+XH5jGjZxoj4/HH5rUVRcHDwQfkHQmh55oEomwsfpHF2UCgdwwYFYR1FepWwFw7qeK2mypwm/Nwmx+KHnwlZ8CNTzMpawgfBPW6vzJOhKYyruF3lHvPUwkq2g1lz++RH68GJvQD0R2ypJhAYzHTLKeEb3EwCBMacQB90FdU+Ndex+dnkDG8Oksl/1alBRM19alW+6fr/q/ypWvI1Dy5Q8MR3C2YVxN4aiXDTepAcFYK7uQhXYoBeVBpac5WUQ3yCkTHWUocInghRmiVX3+JMsPj59HQoIBvG7I3QdBSEKgDk0T4O9T66/lVR+MocWsLxhOVOE6SMdqqe/BESyMDGYHI3TtDw6mjW5w90xp87aHATB5tvbuBoP8IVWCplM80JT+Ai2ZIg9qRSedrzsdmi3b35O4kVmgGRL1og4rVUO8yoLGZgwCnz2MqWtM2LqsbHnoWvOfMCaYXESpNoNieVJ5maKfifOcNxN/RWH59TzKmrn3CodLgYXiXDXkDf/QDx4wVZrIjVa7xLxYe3sGqKAXPLyYFkPReq/gDdKryv1AAsvR72X9iNub+WhPbNEJR3iO4QtxUlbO/lIZv7+LtNLcKyXdaxoCEbCBF19jSaKNsFH7PTkbdNOki+muhKn6jidvWWGdtB4uenWzNcFmfuIut9IeqsTYSQQ4p/t8eieUHh//fXFFy8CLKga8qY4jRrINGs0ELbyqeug4O72+QxX90ukvYYDzjynzTUZ5AnY+wBTPRdQy+K2rtTU/RqYy22Fuk7LCuqPJqnZVRZf+fwZqOkdVwTBJk85O0B2l/k5Ar5M1UDP2EIFnzT7I5ZhkP4+V3qhkjjya1pX7wKcS66jBZUYYnItirg89T3GZKnTKeek4/EUSK+j8dAsy6MD/HEJJttpy8Ss2AFs8KuUVQ59y4lQ72NbzISVdY50/WC3jDVM+VsXwd129BRNxDzmzN1dG/aWfCw17UohWUBks3k3OCnn5WYdU2AcRPNFql7eFNAuipwhn2AKQo44u0PVDL/j2Wri3ZQbPreepdBzygpuZK2upU0HKwEmyV+wPNKFPsrqf8cFxBEcAgm9n3/44RwUbHprim35ZV0VSm7bj/MDDYiOM4b3iuszsC9obokZ5T5OFr/X90bwnqt5RNH3QMU2/lA7aewEo1mxRE08A0KHBsn/RC3R/+1c4UI/yuVwmEE1Rc1dHZITi5QnFboFxh0iEvz47D6DSm3Qs3cJm8LMSpj7EKgK8HSFG79jEWQ4Z+GTn12OvLv8BH8HTqfcIFCCUeZNYjP0TWUe8VJNhC8OxQIEqDLhid/GUpK0kSsSs8HlDTgV0+VOa3KYAUw3h1zlp6ZeJrGvU/MclWenu1RX8/cCC3plwyVyYm8qJUA+AqggLnbG9Q++Wc3d3aehtHF2MxVvRNEBZtqEc5zxkcQkosWEQVlSm5ZcpQgzKE3qfD4/5hBPoEGpqg8P18efMCuo8OSFJJsWwPJKHjk2lC2IRQG2HthlOCgdlo0hO2pJPiR2c0eMoDIPUJ7GIuY1T1j9cW+BQP3oFbUOUwwAoiSzwZR03ToWlT6URPGPgv9kChO3IXpxK7Q1TfMospBrqwo4flGfYmlEvYx453jfPswwl2cVhtm738YxokoWYpi3sLhKbggmWGnyXd6vHN7pCQKLRYXcYr2aRq368l97xYTGHDpvXvuHyGL8rPUNiK7kyz90MMDbSH3xhihYbG8yuwR7hhkpI5Spblm/0QIWe1Fj1uDgMSRNHmmwDRm/KN8BTVTPC+Ac66T3fKrlt36wYK4O/BV3vQeVe6E5WNx4qOlJo0Mo7GiqP4p2/I8F8/xElABNm6rOLXYvzrPsmLCMCTKjoohz1bu2GTZQYBOFfnlSSMRrFIl+svyK69gRSiY7QC5FKdcJu+SRYuNQ3o6NdW7/QfHQ2+cdvf6pm9gwo8fHmUer+mIoOSW9ovkCK6W3psxY9FaOPwROTuPHPhhKSNTnrLhKm6tMJgdMakJKjkw7d99bYw0qEVRNx+6v"};
+const KEY_STORE = 'vitryna_key_v1';
+let SECRETS = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODE = { together: '🤝 Уся команда разом', teams: '🏆 Змагання команд' };
+
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),2600); }
+
+// Обкладинка гри: картинка або намальована планета для «Космосу»
+function coverHTML(g){
+  if (g.cover) return `<img src="${esc(g.cover)}" alt="${esc(g.title)}" loading="lazy">`;
+  return `<div class="kosmos-cover">${planetSVG()}</div>`;
+}
+
+// Намальована планета для «Космосу в кишені» (поки немає картинки)
+function planetSVG(){
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let stars = '';
+  for (let i = 0; i < 140; i++) stars += `<circle cx="${(rnd()*1600).toFixed(0)}" cy="${(rnd()*1000).toFixed(0)}" r="${(rnd()*1.8+.3).toFixed(1)}" fill="#fff" opacity="${(rnd()*.7+.2).toFixed(2)}"/>`;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+  <defs>
+    <radialGradient id="neb1" cx="78%" cy="18%" r="55%"><stop offset="0" stop-color="#6b3fd1" stop-opacity=".55"/><stop offset="1" stop-color="#6b3fd1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="neb2" cx="12%" cy="88%" r="50%"><stop offset="0" stop-color="#ff7a6b" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a6b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ocean" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#7fe3ff"/><stop offset=".35" stop-color="#2a9ad6"/><stop offset=".75" stop-color="#174f9e"/><stop offset="1" stop-color="#0b2557"/></radialGradient>
+    <radialGradient id="shade" cx="30%" cy="28%" r="85%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#020617" stop-opacity=".85"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset=".78" stop-color="#7fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/></radialGradient>
+    <clipPath id="pl"><circle cx="800" cy="520" r="290"/></clipPath>
+  </defs>
+  <rect width="1600" height="1000" fill="#070a1c"/>
+  <rect width="1600" height="1000" fill="url(#neb1)"/><rect width="1600" height="1000" fill="url(#neb2)"/>
+  ${stars}
+  <ellipse cx="800" cy="540" rx="560" ry="120" fill="none" stroke="#ffc65c" stroke-opacity=".35" stroke-width="22" transform="rotate(-12 800 540)"/>
+  <circle cx="800" cy="520" r="330" fill="url(#glow)"/>
+  <g clip-path="url(#pl)">
+    <circle cx="800" cy="520" r="290" fill="url(#ocean)"/>
+    <path d="M560 380c40-60 140-70 190-30s40 90 100 100 90 70 40 120-160 30-200 80-120 40-150-20 10-120-40-160 20-60 60-90z" fill="#58c97c"/>
+    <path d="M640 420c30-20 70-10 80 20s-20 50-50 50-60-40-30-70z" fill="#e8d59a" opacity=".9"/>
+    <path d="M900 560c50-30 130-20 160 30s0 120-60 150-130 10-150-40 0-110 50-140z" fill="#4db36b"/>
+    <path d="M960 600c20-10 50 0 50 25s-30 35-50 25-20-40 0-50z" fill="#f2f6ff" opacity=".9"/>
+    <path d="M820 300c30-20 80-15 100 10s-10 45-50 45-80-30-50-55z" fill="#6fd48e"/>
+    <path d="M520 560c60-40 160-30 230-10M600 470c80-20 200-10 300 20M720 700c80-10 180 0 260 30" stroke="#fff" stroke-opacity=".5" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <circle cx="800" cy="520" r="290" fill="url(#shade)"/>
+  </g>
+  <path d="M252 620 A560 120 -12 0 0 1340 390" fill="none" stroke="#ffc65c" stroke-opacity=".8" stroke-width="10" transform="rotate(0)"/>
+  <circle cx="1250" cy="250" r="46" fill="#cfc6e8"/><circle cx="1262" cy="240" r="46" fill="#070a1c" opacity=".55"/>
+  <circle cx="1232" cy="262" r="8" fill="#a99fc8"/><circle cx="1258" cy="238" r="5" fill="#a99fc8"/>
+</svg>`;
+}
+
+// Малює сітку карток з урахуванням фільтра
+function render(filter='all'){
+  const list = GAMES.filter(g => filter==='all' || g.mode===filter || g.season===filter);
+  $('#grid').innerHTML = list.map(g => `
+    <button class="card" data-id="${esc(g.id)}" aria-label="${esc(g.title)}">
+      <div class="cover">${coverHTML(g)}
+        <span class="badge ${g.mode}">${MODE[g.mode]}</span>
+        ${g.season==='newyear' ? '<span class="ny">🎄 Новорічна</span>' : ''}
+        <span class="host">✓ готова до запуску</span>
+        ${g.video ? '<span class="play"><i>▶</i>Дивитися демо</span>' : '<span class="soon">🎬 Відео скоро</span>'}
+      </div>
+      <div class="body">
+        <h3>${esc(g.title)}</h3>
+        <p>${esc(g.tagline)}</p>
+        <div class="meta">
+          ${g.people ? `<span>👥 ${esc(g.people)} людей</span>` : ''}
+          ${g.minutes ? `<span>⏱ ${esc(g.minutes)} хв</span>` : ''}
+          <span>${esc(g.format)}</span>
+        </div>
+      </div>
+    </button>`).join('');
+}
+
+// Відкриває вікно гри: відео, галерея, опис, а для ведучої — посилання
+function openGame(id){
+  const g = GAMES.find(x => x.id===id); if (!g) return;
+  const media = [];
+  if (g.video) media.push({ t:'v', src:g.video, poster: g.cover ? g.cover : '' });
+  if (g.cover && !g.video) media.push({ t:'i', src:g.cover });
+  (g.gallery||[]).forEach(f => media.push({ t:'i', src:f }));
+  const links = (SECRETS && SECRETS[g.id]) || [];
+  const player = links.find(l => /Учасники/.test(l[0]));
+  $('#sheet').innerHTML = `
+    <div class="stage" id="stage"><button class="x" id="close" aria-label="Закрити">✕</button></div>
+    ${media.length > 1 ? `<div class="thumbs">${media.map((m,i)=>`<button data-i="${i}" class="${i?'':'on'}">${m.t==='v' ? `<img src="${esc(m.poster||media[1]?.src||'')}" alt=""><span class="v">▶</span>` : `<img src="${esc(m.src)}" alt="" loading="lazy">`}</button>`).join('')}</div>` : ''}
+    <div class="info">
+      <div>
+        <span class="badge ${g.mode}" style="position:static;display:inline-block">${MODE[g.mode]}</span>
+        <h2>${esc(g.title)}</h2>
+        <p class="tag">${esc(g.tagline)}</p>
+        ${(g.about||[]).map(p=>`<p class="a">${esc(p)}</p>`).join('')}
+      </div>
+      <div class="side">
+        <div class="stats">
+          ${g.people ? `<div class="stat"><b>${esc(g.people)}</b><small>учасників</small></div>` : ''}
+          ${g.minutes ? `<div class="stat"><b>${esc(g.minutes)} хв</b><small>тривалість</small></div>` : ''}
+          <div class="stat" style="grid-column:1/-1"><b style="font-size:17px">${esc(g.format)}</b><small>формат</small></div>
+        </div>
+        <h4>Що потрібно</h4>
+        <ul>${(g.needs||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+        <div class="links">
+          <h4>🔓 Запуск гри</h4>
+          <div class="btns">${links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('') || '<small>Посилань поки немає</small>'}</div>
+          ${player ? `<button class="qrbtn" id="qrBtn">📱 Показати QR-код для учасників</button><div class="qr" id="qr"></div>` : ''}
+        </div>
+      </div>
+    </div>`;
+  const show = i => {
+    const m = media[i], st = $('#stage');
+    st.querySelectorAll('video,img,.kosmos-cover').forEach(e=>e.remove());
+    let el;
+    if (!m) { st.insertAdjacentHTML('afterbegin', coverHTML(g)); return; }
+    if (m.t==='v') { el=document.createElement('video'); el.src=m.src; el.controls=true; el.playsInline=true; el.preload='auto'; if(m.poster) el.poster=m.poster; }
+    else { el=document.createElement('img'); el.src=m.src; el.alt=g.title; }
+    st.prepend(el);
+    if (m.t==='v') el.play().catch(()=>{});
+    document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on', +b.dataset.i===i));
+  };
+  show(0);
+  document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+  $('#close').onclick = closeGame;
+  const qb = $('#qrBtn');
+  if (qb) qb.onclick = () => {
+    const box = $('#qr'); box.classList.toggle('on');
+    if (!box.dataset.done && window.QRCode) { new QRCode(box, { text: player[1], width: 220, height: 220 }); box.dataset.done = 1; }
+  };
+  $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+  history.replaceState(null,'','#'+g.id);
+}
+function closeGame(){
+  $('#modal').querySelectorAll('video').forEach(v=>v.pause());
+  $('#modal').classList.remove('open'); document.body.style.overflow='';
+  history.replaceState(null,'',location.pathname+location.search);
+}
+
+// ---------- Режим ведучої: посилання зашифровані паролем (AES-GCM) ----------
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function keyFromPassword(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt:b64(VAULT.s), iterations:VAULT.n, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, true, ['decrypt']);
+}
+async function unlockWithKey(key){
+  const plain = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64(VAULT.i) }, key, b64(VAULT.d));
+  SECRETS = JSON.parse(new TextDecoder().decode(plain));
+  document.body.classList.add('admin'); $('#lockBtn').textContent='🔓'; $('#lockBtn').classList.add('on');
+}
+async function tryStored(){
+  const raw = localStorage.getItem(KEY_STORE); if (!raw || !VAULT) return;
+  try { const k = await crypto.subtle.importKey('raw', b64(raw), 'AES-GCM', false, ['decrypt']); await unlockWithKey(k); }
+  catch(e){ localStorage.removeItem(KEY_STORE); }   // пароль змінили — забуваємо старий ключ
+}
+$('#lockBtn').onclick = () => {
+  if (SECRETS) {
+    if (confirm('Вийти з режиму ведучої на цьому пристрої?')) {
+      localStorage.removeItem(KEY_STORE); SECRETS=null; document.body.classList.remove('admin');
+      $('#lockBtn').textContent='🔒'; $('#lockBtn').classList.remove('on'); toast('Режим ведучої вимкнено');
+    }
+    return;
+  }
+  $('#err').textContent=''; $('#pw').value=''; $('#login').classList.add('open'); setTimeout(()=>$('#pw').focus(),50);
+};
+$('#cancel').onclick = () => $('#login').classList.remove('open');
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!VAULT) { $('#err').textContent='Посилання ще не додано.'; return; }
+  $('#err').textContent='Перевіряю…';
+  try {
+    const key = await keyFromPassword($('#pw').value.trim());
+    await unlockWithKey(key);
+    localStorage.setItem(KEY_STORE, toB64(await crypto.subtle.exportKey('raw', key)));
+    $('#login').classList.remove('open'); toast('🔓 Готово: відкрийте будь-яку гру — там посилання для запуску');
+  } catch(err) { $('#err').textContent='Неправильний пароль'; }
+};
+
+// ---------- Старт ----------
+document.querySelectorAll('#filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on', x===b)); render(b.dataset.f);
+});
+$('#grid').onclick = e => { const c = e.target.closest('.card'); if (c) openGame(c.dataset.id); };
+$('#modal').onclick = e => { if (e.target.id==='modal') closeGame(); };
+document.addEventListener('keydown', e => { if (e.key==='Escape') { closeGame(); $('#login').classList.remove('open'); } });
+render();
+tryStored().then(() => { const id = location.hash.slice(1); if (id) openGame(id); });
+</script>
+</body>
+</html>
