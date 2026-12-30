@@ -628,7 +628,7 @@ function fill(i){gi=i;const g=G[i],k=i===KI;$('in').classList.toggle('kasa',k);$
  $('vid').hidden=!g.video;$('thumbs').replaceChildren(...(g.pics.length>1?g.pics:[]).map((s,j)=>{const t=el('button',{onclick:()=>{pic=j;show();[...$('thumbs').children].forEach(c=>c.setAttribute('aria-pressed',c===t))}});t.setAttribute('aria-label','Кадр '+(j+1));t.setAttribute('aria-pressed',j===0);t.append(el('img',{src:`a/${s}.webp`,alt:''}));return t}));
  pic=0;if(k)requestAnimationFrame(()=>posts())}
 // відео на вході: коридор квартири, господар запрошує до вітальні, далі сторінка гри
-const FILM={petrovych:{v:'petr_vkhid',pan:[[0,.48],[1.9,.42],[2.5,.24],[3.3,.28],[4.2,.38],[4.9,.4],[5.5,.47],[6.3,.54],[6.9,.58],[7.5,.54],[8,.5]]}},FV=$('film').querySelector('video');let film=null;
+const FILM={petrovych:{v:'petr_vkhid_hd',pan:[[0,.48],[1.9,.42],[2.5,.24],[3.3,.28],[4.2,.38],[4.9,.4],[5.5,.47],[6.3,.54],[6.9,.58],[7.5,.54],[8,.5]]}},FV=$('film').querySelector('video');let film=null;
 const panAt=(f,t)=>{const P=f.pan;let i=1;while(i<P.length-1&&P[i][0]<t)i++;const[a,b]=[P[i-1],P[i]];return mix(a[1],b[1],sm(cl((t-a[0])/(b[0]-a[0]),0,1)))};
 const filmPos=(f,t)=>{const vis=W/H*9/16;return vis<.86?[cl((panAt(f,t)-vis/2)/(1-vis),0,1),.5]:[.5,.32]};
 function filmLoad(g){const f=FILM[g.id];if(!f||still||navigator.connection?.saveData)return null;if(FV.dataset.v!==f.v){FV.dataset.v=f.v;FV.preload='auto';FV.src=`a/${f.v}.mp4`;FV.load()}load(f.v);return f}
@@ -685,12 +685,12 @@ $('vid').onclick=()=>{const v=el('video',{src:`a/${G[gi].video}`,controls:true,a
 
 
 // люк і біг під вулицею
-let under=false;const hole=el('button',{className:'shop',id:'hole',onclick:()=>{if(!moved)down()},onfocus:()=>{if(hole.matches(':focus-visible'))to(KI)}},`left:${4250-58}px;top:${1057-17}px;width:116px;height:34px`);hole.setAttribute('aria-label','Відкрити люк: коротка гра під вулицею');hole.append(el('span',{className:'tip',textContent:'Що там унизу?'}));street.append(hole);
+let under=false;const hole=el('button',{className:'shop',id:'hole',onclick:()=>{if(!moved)down()},onfocus:()=>{if(hole.matches(':focus-visible'))to(KI)}},`left:${4250-58}px;top:${1057-17}px;width:116px;height:34px`);hole.setAttribute('aria-label','Відкрити люк: коротка гра під вулицею');hole.append(el('span',{className:'tip',textContent:'Що там унизу?'}));hole.append(el('i',{},'position:absolute;inset:-14px -8px'));street.append(hole);
 const im=n=>{const i=new Image;i.src=`a/${n}.webp`;return i},cv=$('cv'),cx=cv.getContext('2d');let A=null,run=null;
 const KIND={crate:[1.0,.62],barrel:[.66,.95],tower:[1.0,.98]};
-async function down(){if(busy)return;busy=true;A=A||{tun:im('tunnel'),crate:im('ob_crate'),barrel:im('ob_barrel'),tower:im('ob_tower'),ladder:im('ob_ladder')};tx=HOME;zoom={x:4250,y:1057,f:Math.max(3,W/(125*S0)),k:0};$('intro').style.visibility=$('nav').style.visibility='hidden';
+async function down(){if(busy)return;busy=true;A=A||{tun:im('tunnel'),crate:im('ob_crate'),barrel:im('ob_barrel'),tower:im('ob_tower'),ladder:im('ob_ladder')};tx=HOME;zoom={x:4250,y:1057,f:Math.max(3,W/(125*S0)),k:0};$('intro').style.visibility='hidden';
  setTimeout(()=>$('black').style.opacity=1,still?0:420);await anim(0,1,800);stage.inert=true;inside=under=true;$('under').hidden=false;reset();panel('Під вулицею','Кіт знає, де вихід. Перестрибуйте ящики й діжки: пробіл, стрілка вгору або дотик до екрана.','Бігти');$('black').style.opacity=0;busy=false;requestAnimationFrame(tick)}
-async function up_(sec){if(busy)return;busy=true;run.on=false;$('black').style.opacity=1;await wait(380);$('under').hidden=true;under=inside=false;stage.inert=false;cam=tx=HOME;$('black').style.opacity=0;await anim(1,0,900);zoom=null;$('intro').style.visibility=$('nav').style.visibility='';hole.focus({preventScroll:true});busy=false;
+async function up_(sec){if(busy)return;busy=true;run.on=false;$('black').style.opacity=1;await wait(380);$('under').hidden=true;under=inside=false;stage.inert=false;cam=tx=HOME;$('black').style.opacity=0;await anim(1,0,900);zoom=null;$('intro').style.visibility='';hole.focus({preventScroll:true});busy=false;
  if(sec){toast(`Ви знайшли вихід за ${sec} с. Знову на вулиці!`)}}
 function toast(t){const e=el('p',{id:'toast',textContent:t});e.setAttribute('role','status');$('toast')?.remove();document.body.append(e);setTimeout(()=>e.remove(),5200)}
 function panel(h,t,b){$('ut').textContent=h;$('up').textContent=t;$('ugo').textContent=b;$('upan').hidden=false;$('ugo').focus({preventScroll:true})}
