@@ -121,10 +121,41 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 #film.bye{opacity:0;transition:opacity 1.1s ease-in-out;pointer-events:none}#film.bye video{transform:scale(1.16);transition:transform 1.3s ease-in}#film.bye .row{opacity:0;transition:opacity .2s}
 #intro{width:max(var(--sky),var(--tw,0px));top:clamp(4px,2.6vh,30px)}#intro h1 img{width:var(--tw,min(92vw,860px));max-width:none;height:auto;margin:0 auto}#intro p{margin-top:.1em;max-width:min(46ch,calc(100vw - 40px));font-weight:500}#intro .row{margin-top:1em}@media(max-width:760px){#intro{top:max(10px,env(safe-area-inset-top))}}
 #intro .row{max-width:min(100%,calc(100vw - 40px));margin-inline:auto}
+
+/* лінза над крамничкою і картка гри */
+#lens{position:absolute;pointer-events:none;transform-origin:50% 100%;transform:scale(1);opacity:0;transition:transform .55s var(--ease),opacity .22s}#lens.on{opacity:1;transform:scale(var(--lz,1.17))}
+#lens::before{content:"";position:absolute;inset:6% 5% 3%;border-radius:20px;box-shadow:0 0 70px 34px rgb(8 7 14/.62)}
+#lens div{position:absolute;inset:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000),linear-gradient(#0000,#000 9%,#000 97%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000) intersect,linear-gradient(#0000,#000 9%,#000 97%,#0000);filter:brightness(1.07)}#lens img{position:absolute;max-width:none}
+#card{position:absolute;z-index:3;left:0;top:0;width:calc(372px*var(--z));padding:10px;border-radius:8px;color:#2a160c;background:linear-gradient(135deg,#8a6426,#e6c06a 18%,#94692a 38%,#d9ad55 62%,#7a5520 82%,#c79a48);box-shadow:0 26px 60px -16px #000,inset 0 0 0 1.5px rgb(255 236 180/.5);opacity:0;visibility:hidden;transform:translateX(var(--fx,-18px)) scale(.97);transition:opacity .25s,transform .45s var(--ease),visibility 0s .25s;cursor:default;touch-action:manipulation}
+#card.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}#card>div{padding:0 0 18px;background:linear-gradient(rgb(255 246 224/.55),rgb(255 240 210/.42)),url(a/papir.webp) 50%/cover #ecd9b0;border-radius:3px;overflow:hidden}
+#card img{width:100%;height:calc(150px*var(--z));object-fit:cover;object-position:50% 12%;box-shadow:0 1px 0 #8a6426}#card :is(p,h2,ul,.row){margin-inline:20px}
+#cdk{color:#7a1420;font-weight:600;font-size:1rem;padding-top:14px}#card h2{font-size:1.85rem;line-height:1.08;margin-top:.12em}#cdt{margin-top:.5em!important;font-size:1.08rem;line-height:1.42}#cdf{list-style:none;padding:0;margin-top:.7em;margin-bottom:0;font-weight:600;font-size:1.06rem;line-height:1.45}#card .row{margin-top:1em;gap:10px}#card .btn{flex:1 1 auto;padding:0 1.05em;min-height:calc(48px*var(--z))}
+#card .in,.cmp .in{background:#2a160c;color:#fff4e2}#card .in:hover,.cmp .in:hover{background:#7a1420}#card .or,.cmp .or{box-shadow:inset 0 0 0 1.5px #2a160c}#card .or:hover,.cmp .or:hover{background:#2a160c;color:#fff4e2}#card :focus-visible{outline-color:#7a1420}
+.low #card img{height:calc(116px*var(--z))}@media(max-height:600px){#card img{display:none}}
+.col #card{width:auto;left:12px!important;right:12px;top:12px!important;transform:translateY(-16px)}.col #card.on{transform:none}.col #card img{display:none}.col #card>div{padding-bottom:16px}.col #card h2{font-size:1.75rem}
+.shop:not(#hole):not([data-k]) .tip{display:none}
+/* стрілки обабіч екрана, коли каса вже позаду */
+.edge{position:absolute;z-index:2;top:62%;width:calc(76px*var(--z));height:calc(76px*var(--z));border-radius:50%;display:grid;place-items:center;color:#ffe9b4;background:radial-gradient(circle at 50% 35%,#34302f,#151316 72%);box-shadow:inset 0 0 0 2px #0a090b,inset 0 0 0 4px #c9973f,inset 0 0 20px rgb(255 186 90/.35),0 0 26px 4px rgb(255 178 84/.38),0 12px 26px -8px #000;transition:opacity .35s,visibility 0s .35s,box-shadow .2s,scale .3s var(--ease);opacity:0;visibility:hidden;touch-action:none}.edge.on{opacity:1;visibility:visible;transition-delay:0s}
+.edge:hover{scale:1.07;box-shadow:inset 0 0 0 2px #0a090b,inset 0 0 0 4px #ffd986,inset 0 0 26px rgb(255 196 104/.6),0 0 38px 10px rgb(255 186 92/.55),0 12px 26px -8px #000}.edge svg{width:46%;filter:drop-shadow(0 0 6px rgb(255 190 90/.9))}#eL{left:clamp(8px,1.6vw,34px)}#eR{right:clamp(8px,1.6vw,34px)}.col .edge{width:56px;height:56px;top:auto;bottom:14px}#stage.hush .edge{opacity:0;visibility:hidden}
+.ptr,.edge{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#hint{position:absolute;z-index:1;left:50%;bottom:max(1.5vh,env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:calc(100vw - 24px);text-align:center;font-weight:500;font-size:1.12rem;text-shadow:0 1px 3px #000,0 0 14px #000,0 0 26px #000;transition:opacity .5s;pointer-events:none}.col #hint{bottom:max(6px,env(safe-area-inset-bottom));font-size:1rem}#hint.gone,#stage.hush #hint{opacity:0}#hint b{font-weight:600;color:#ffdf9a}html:not(.col) #hint .m,.col #hint .d{display:none}
+/* перший екран */
+#intro{width:max(var(--sky),var(--tw,0px),min(calc(1120px*var(--s0,1)),calc(100vw - 40px)))}#intro .btn{padding:0 1.25em}
+#intro p.who{text-wrap:balance;max-width:min(calc(1120px*var(--s0,1)),calc(100vw - 40px));font-size:clamp(1.15rem,1.55vw,1.42rem);line-height:1.35;font-weight:600;color:#ffe9bd;text-shadow:0 1px 3px rgb(8 8 24/.9),0 0 18px rgb(8 8 24/.85)}#intro p.mood{text-wrap:balance;margin-top:.3em;max-width:min(calc(1120px*var(--s0,1)),calc(100vw - 40px));font-weight:400;font-size:1.05rem;text-shadow:0 1px 3px rgb(8 8 24/.9),0 0 16px rgb(8 8 24/.8)}
+/* порівняння */
+#mode{display:flex;gap:8px}#mode button{min-height:48px;padding:0 1.3em;border-radius:99px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line)}#mode button:hover{background:rgb(255 244 226/.12)}#mode button[aria-pressed=true]{background:var(--gold);color:#1f1306;box-shadow:none}
+.afb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:0 0 1em}.afb #cnt{margin:0}
+.cmp{overflow-x:auto;overscroll-behavior-x:contain;background:#f6e8c8;color:#2a160c;border-radius:6px;box-shadow:0 16px 30px -14px rgb(0 0 0/.75);scrollbar-color:#a9835a #f6e8c8}.cmp table{border-collapse:separate;border-spacing:0;width:100%;min-width:calc(1120px*var(--z));font-size:1rem;line-height:1.4}.cmp :is(th,td){padding:13px 10px;text-align:left;vertical-align:top;border-bottom:1px solid rgb(122 74 32/.3)}.cmp thead th{font-weight:600;color:#7a1420;background:#efdcb2;white-space:nowrap}.cmp tbody th{font-weight:400;position:sticky;left:0;z-index:1;background:#f6e8c8;width:calc(180px*var(--z));box-shadow:1px 0 0 rgb(122 74 32/.3)}.cmp thead th:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 rgb(122 74 32/.3)}
+.cmp tbody tr:hover :is(th,td){background:#fbf1d8}.cmp th img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:8px;background:#2b211c}.cmp th b{font:400 1.25rem/1.12 var(--display)}.cmp .n{font-weight:600;min-width:6.6em}.cmp .q{color:#6b5238;font-weight:500}.cmp .a{min-width:22ch}.cmp thead th{white-space:normal!important}.cmp ul{margin:0;padding:0 0 0 1em}.cmp .b{display:grid;gap:8px}.cmp .btn{min-height:46px;padding:0 1.1em}.cmp tr:last-child>*{border-bottom:0}.cmp :focus-visible{outline-color:#7a1420}
+.col .cmp tbody th{width:132px;min-width:132px;padding:12px 10px}.col .cmp th b{font-size:1.05rem;overflow-wrap:anywhere;hyphens:auto}.col .cmp table{min-width:1120px}
+@media(max-width:760px) and (max-height:740px){#cmpb{display:none}#intro p.who{font-size:1.06rem}#intro p.mood{font-size:.98rem}#intro .row{margin-top:.7em;gap:8px}#intro .btn{min-height:46px;padding:0 .9em;font-size:.97rem}#card h2{font-size:1.45rem!important}#cdt,#cdf{font-size:1rem!important;margin-top:.35em!important;line-height:1.35!important}#card .row{margin-top:.7em}#cdk{padding-top:10px!important}}
 </style></head><body>
 <main id="stage" aria-label="Вулиця Чарівних Вітрин">
 <div id="street"></div><canvas id="petals" aria-hidden="true"></canvas><div id="shade" aria-hidden="true"></div>
-<div id="intro"><h1><img src="a/nazva.webp" width="2446" height="808" alt="Вулиця Чарівних Вітрин"></h1><p>Тут вечоріє, горять ліхтарі, а за кожною вітриною чекає гра для вашої команди.</p><div class="row"><button class="btn gold" id="kas">Замовити гру в касі</button><button class="btn ghost" id="go">Підібрати гру</button></div></div>
+<div id="intro"><h1><img src="a/nazva.webp" width="2446" height="808" alt="Вулиця Чарівних Вітрин"></h1><p class="who">Авторські ігри для команд у Google Meet. Обираєте гру, ведуча проводить її онлайн, а ви граєте.</p><p class="mood">Тут вечоріє, горять ліхтарі, а за кожною вітриною чекає гра для вашої команди.</p><div class="row"><button class="btn gold" id="go">Підібрати гру</button><button class="btn ghost" id="cmpb">Порівняти всі 14</button><button class="btn ghost" id="kas">Замовити гру в касі</button></div></div>
+<button class="edge" id="eL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button><button class="edge" id="eR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+<p id="hint"><span class="d">Гуляйте вулицею: <b>коліщатко миші</b>, <b>стрілки</b> або потягніть її. Наведіть на вітрину, щоб дізнатися про гру.</span><span class="m">Гортайте вулицю пальцем</span></p>
+<aside id="card" aria-label="Коротко про гру"><div><img id="cdi" alt=""><p id="cdk"></p><h2 id="cdh"></h2><p id="cdt"></p><ul id="cdf"></ul><div class="row"><button class="btn in" id="cdb">Зайти в гру</button><button class="btn or" id="cdc">Порівняти</button></div></div></aside>
 
 </main>
 <div id="black"></div>
@@ -141,7 +172,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backgr
 <form id="flt"><div><label for="qPpl">Скільки вас</label><input id="qPpl" type="number" min="1" max="200" inputmode="numeric" placeholder="12" autocomplete="off"></div>
 <div><label for="qMin">Скільки є часу</label><select id="qMin"><option value="">Будь-скільки</option><option value="20">До 20 хв</option><option value="30">До 30 хв</option><option value="45">До 45 хв</option><option value="60">До години</option><option value="90">До 1,5 години</option></select></div>
 <fieldset><legend>Які ігри</legend><div class="chips" id="chips"><button type="button" data-f="" aria-pressed="true">Усі</button><button type="button" data-f="together" aria-pressed="false">Уся команда разом</button><button type="button" data-f="teams" aria-pressed="false">Змагання команд</button><button type="button" data-f="ny" aria-pressed="false">Новорічні</button></div></fieldset></form>
-<p id="cnt" role="status"></p><ul id="posters"></ul><div id="none" hidden><p>Під ці умови готової гри поки немає. Напишіть у касу, і ми підберемо або адаптуємо щось для вас.</p><button class="btn gold" id="noneK">Написати в касу</button></div>
+<div class="afb"><p id="cnt" role="status"></p><div id="mode" role="group" aria-label="Як показати ігри"><button type="button" data-m="" aria-pressed="true">Афіші</button><button type="button" data-m="1" aria-pressed="false">Порівняти в таблиці</button></div></div><ul id="posters"></ul><div class="cmp" id="cmp" tabindex="0" role="region" aria-label="Порівняння ігор" hidden></div><div id="none" hidden><p>Під ці умови готової гри поки немає. Напишіть у касу, і ми підберемо або адаптуємо щось для вас.</p><button class="btn gold" id="noneK">Написати в касу</button></div>
 <section id="rev" hidden><h2>Що кажуть команди</h2><div id="revs"></div></section></div></dialog>
 <section id="under" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ut" hidden><canvas id="cv" aria-hidden="true"></canvas>
 <div id="uhud"><p id="udist" aria-hidden="true"></p><button class="btn ghost" id="uout">Вийти на вулицю</button></div>
@@ -540,27 +571,28 @@ const REVIEWS=[];
 const $=i=>document.getElementById(i),el=(t,p={},s='')=>{const e=document.createElement(t);Object.assign(e,p);if(s)e.style.cssText=s;return e};
 const street=$('street'),stage=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KI=G.findIndex(g=>g.id==='kasa'),N=G.length,HOME=G[KI].mid;
-SL.forEach(([x,w],i)=>{const im=el('img',{src:`a/d${i}.webp`,alt:'',decoding:'sync'},`left:${x}px;top:0;width:${w}px;height:${HH}px`);im.decode?.().catch(()=>{});street.append(im);street.append(el('img',{src:`a/w${i}.webp`,alt:'',className:'wet',decoding:'async'},`left:${x}px;top:1000px;width:${w+.6}px;height:180px;animation-delay:${-i*1.3}s`))});
+SL.forEach(([x,w],i)=>{const im=el('img',{src:`a/e${i}.webp`,alt:'',decoding:'sync'},`left:${x}px;top:0;width:${w}px;height:${HH}px`);im.decode?.().catch(()=>{});street.append(im);street.append(el('img',{src:`a/v${i}.webp`,alt:'',className:'wet',decoding:'async'},`left:${x}px;top:1000px;width:${w+.6}px;height:180px;animation-delay:${-i*1.3}s`))});
 LAMPS.forEach(([x,y,z],i)=>street.append(el('i',{className:'lamp'},`left:${x-z}px;top:${y-z}px;width:${2*z}px;height:${2*z}px;animation-duration:${3.1+i*.37%2.3}s;animation-delay:${-i*.83}s`)));
-G.forEach((g,i)=>{const b=el('button',{className:'shop',onclick:()=>{if(!moved)enter(i)},onfocus:()=>{if(b.matches(':focus-visible'))to(i)}},`left:${g.x0}px;width:${g.x1-g.x0}px;top:${g.top}px;height:${1012-g.top}px`);b.setAttribute('aria-label',g.id==='kasa'?'Зайти в театральну касу, щоб замовити гру':`Зайти в гру «${g.title}»`);b.append(el('span',{className:'tip',innerHTML:(g.id==='kasa'?'Замовити гру':'Зайти в гру')+'<u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></u>'}));street.append(b);
+G.forEach((g,i)=>{const b=el('button',{className:'shop',onclick:e=>{if(moved)return;if(e.detail&&ptype!=='mouse'&&i!==KI&&card!==i)return to(i);enter(i)},onpointermove:e=>{if(e.pointerType==='mouse'&&(e.clientX!==mx||e.clientY!==my)){mx=e.clientX;my=e.clientY;hov=i;arr=false}},onpointerleave:()=>{if(hov===i)hov=-1},onfocus:()=>{if(b.matches(':focus-visible'))to(i)}},`left:${g.x0}px;width:${g.x1-g.x0}px;top:${g.top}px;height:${1012-g.top}px`);b.setAttribute('aria-label',g.id==='kasa'?'Зайти в театральну касу, щоб замовити гру':`Зайти в гру «${g.title}»`);b.append(el('span',{className:'tip',innerHTML:(g.id==='kasa'?'Замовити гру':'Зайти в гру')+'<u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></u>'}));if(i===KI)b.dataset.k=1;street.append(b);
  });
-let W,H,S0,S1,lo=0,hi=1,cam=0,tx=0,moved=false,busy=false,cur=-1,zoom=null;
+let mx=0,my=0,card=-1,hov=-1,overC=false,arr=false,ptype='mouse',W,H,S0,S1,lo=0,hi=1,cam=0,tx=0,moved=false,busy=false,cur=-1,zoom=null;
 const mix=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=t=>t*t*(3-2*t);
-let Z=1,col=false;function size(){W=innerWidth;H=innerHeight;Z=W>1100&&W>H?cl(Math.min(W/1500,H/740),1,2.4):1;col=W<=760||W<H;const D=document.documentElement;D.style.setProperty('--z',Z.toFixed(3));D.classList.toggle('col',col);D.classList.toggle('low',W>760&&H/Z<830);const p=W<H;S0=H/HH;S1=S0;if(p)S0=S1=Math.min(S0*1.06,Math.max(S0,W/440));if(!size.d){cam=tx=HOME;size.d=1}lo=Math.min(W/2/S1,G[0].mid);hi=Math.max(WW-W/2/S1,G[N-1].mid);lo=Math.max(lo,W/2/S1);hi=Math.min(hi,WW-W/2/S1);tx=cl(tx,lo,hi);D.style.setProperty('--sky',Math.round(Math.max(Math.min(W-40,430),Math.min(W-40,860*S0)))+'px');
+let Z=1,col=false;function size(){W=innerWidth;H=innerHeight;Z=W>1100&&W>H?cl(Math.min(W/1500,H/740),1,2.4):1;col=W<=760||W<H;const D=document.documentElement;D.style.setProperty('--z',Z.toFixed(3));D.classList.toggle('col',col);D.style.setProperty('--s0',(H/HH).toFixed(4));D.classList.toggle('low',W>760&&H/Z<830);const p=W<H;S0=H/HH;S1=S0;if(p)S0=S1=Math.min(S0*1.06,Math.max(S0,W/440));if(!size.d){cam=tx=HOME;size.d=1}lo=Math.min(W/2/S1,G[0].mid);hi=Math.max(WW-W/2/S1,G[N-1].mid);lo=Math.max(lo,W/2/S1);hi=Math.min(hi,WW-W/2/S1);tx=cl(tx,lo,hi);D.style.setProperty('--sky',Math.round(Math.max(Math.min(W-40,430),Math.min(W-40,860*S0)))+'px');
  // назва займає все небо між дахами й не торкається купола каси
  const I=$('intro'),h1=I.firstElementChild,rest=I.offsetHeight-h1.offsetHeight,room=H-(HH-575)*S1-I.offsetTop-rest-6;D.style.setProperty('--tw',Math.round(cl(Math.min(room*3.0272,1060*S0*(col?9:1)),240,W-(col?8:60)))+'px')}
 function scale(x){return mix(S0,S1,sm(cl((Math.abs(x-HOME)-60)/620,0,1)))}
-let want=null;function to(i){want=cl(i,0,N-1);tx=cl(G[cl(i,0,N-1)].mid,lo,hi)}
+let want=null;function to(i){want=cl(i,0,N-1);arr=true;hov=-1;seen();tx=cl(G[cl(i,0,N-1)].mid,lo,hi)}
 function near(x=cam){let b=0,d=1e9;G.forEach((g,i)=>{const q=Math.abs(cl(g.mid,lo,hi)-x);if(q<d-.5||q<d+.5&&(i===want||want===null&&x>=hi-1)){d=q;b=i}});return b}
-let sel=null;function step(k){const n=cl(near(tx)+k,0,N-1);to(n)}
+function step(k){const n=cl(near(tx)+k,0,N-1);to(n)}
 let last=0,vel=0,walking=false,p=null;
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1e3);last=t;if(document.hidden||inside&&!zoom)return;
- if(still||busy&&!zoom&&inside)cam=tx,vel=0;else{const w=p&&moved?26:want!==null?5.6:10,x=cam-tx,q=(vel+w*x)*dt,e=Math.exp(-w*dt);vel=(vel-w*q)*e;cam=tx+(x+q)*e;if(Math.abs(cam-tx)<.03&&Math.abs(vel)<1.5){cam=tx;vel=0}}
+ if(hold){if(!hold.on&&t-hold.t>330){hold.on=true;want=null;arr=false;seen()}if(hold.on)tx=cl(tx+hold.k*Math.max(620,W/S1*.42)*dt,lo,hi)}
+ if(still||busy&&!zoom&&inside)cam=tx,vel=0;else{const w=p&&moved?26:hold&&hold.on?9:want!==null?3.7:10,x=cam-tx,q=(vel+w*x)*dt,e=Math.exp(-w*dt);vel=(vel-w*q)*e;cam=tx+(x+q)*e;if(Math.abs(cam-tx)<.03&&Math.abs(vel)<1.5){cam=tx;vel=0}}
  const go=Math.abs(vel)>40;if(go!==walking){walking=go;stage.classList.toggle('go',go)}
  let s=scale(cam),x0=cl(cam,W/2/s,WW-W/2/s),ox=W/2-x0*s,oy=H-HH*s;
  if(zoom){const e=zoom.k*zoom.k*(3-2*zoom.k),ts=s*mix(1,zoom.f,e),cx=mix(W/2+(zoom.x-x0)*s,W/2,e),cy=mix(H-(HH-zoom.y)*s,H/2,e);s=ts;ox=cx-zoom.x*ts;oy=cy-zoom.y*ts}
  street.style.transform=`translate3d(${ox}px,${oy}px,0) scale(${s})`;
- $('intro').classList.toggle('off',Math.abs(cam-HOME)>210);petals(dt,ox,s)}
+ near_(t,s);petals(dt,ox,s)}
 // скло кнопок: заломлює саму вулицю. Де немає WebGL2, лишається вигляд зі стилів.
 const springs=[...document.querySelectorAll('.btn')].map(e=>({e,x:[0,0],y:[0,0],s:[1,0],t:[1,0],on:0,dn:0,px:0,py:0}));
 if(!still)springs.forEach(q=>{const e=q.e,at=v=>{const r=e.getBoundingClientRect();q.px=cl((v.clientX-r.left)/r.width*2-1,-2.2,2.2);q.py=cl((v.clientY-r.top)/r.height*2-1,-2.2,2.2)};
@@ -574,32 +606,79 @@ const pc=$('petals'),pq=pc.getContext('2d'),PT=still?[]:Array.from({length:34},(
 function petals(dt,ox,s){if(!PT.length)return;const D=Math.min(2,devicePixelRatio||1);if(pc.width!==Math.round(W*D)||pc.height!==Math.round(H*D)){pc.width=Math.round(W*D);pc.height=Math.round(H*D)}pq.setTransform(D,0,0,D,0,0);pq.clearRect(0,0,W,H);if(zoom)return;
  for(const p of PT){p.y+=dt*.045*p.s*p.z;p.x+=dt*.018*p.z;p.a+=dt*1.7*p.s;if(p.y>1.02){p.y=-.03;p.x=Math.random()}const w=W*1.2,x=((p.x*w+ox*p.z*1.05+Math.sin(p.a)*16)%w+w)%w-W*.1,y=p.y*H,r=2.7*p.z*Math.max(1,H/900);pq.save();pq.translate(x,y);pq.rotate(p.a);pq.scale(1,.35+.6*Math.abs(Math.cos(p.a*1.3)));pq.globalAlpha=.78*Math.min(1,p.y*8,(1.02-p.y)*8);pq.fillStyle=p.c;pq.beginPath();pq.ellipse(0,0,r*1.5,r,0,0,7);pq.fill();pq.restore()}}
 // рух
-stage.addEventListener('wheel',e=>{e.preventDefault();if(!inside&&!busy)want=null;tx=cl(tx+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?34:e.deltaMode===2?H:1)*1.35/S0*.8,lo,hi)},{passive:false});
-stage.addEventListener('pointerdown',e=>{if(e.button)return;p={x:e.clientX,t:tx,l:e.clientX,v:0,id:e.pointerId};moved=false});
-addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const d=e.clientX-p.x;if(Math.abs(d)>8){moved=true;stage.classList.add('drag')}if(moved){p.v=mix(p.v,e.clientX-p.l,.4);want=null;tx=cl(p.t-d/scale(cam),lo,hi)}p.l=e.clientX});
+stage.addEventListener('wheel',e=>{e.preventDefault();if(busy)return;if(!inside)want=null;arr=false;seen();tx=cl(tx+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?34:e.deltaMode===2?H:1)*1.35/S0*.8,lo,hi)},{passive:false});
+addEventListener('pointerdown',e=>{ptype=e.pointerType||'mouse'},true);
+stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('#card,.edge'))return;p={x:e.clientX,t:tx,l:e.clientX,v:0,id:e.pointerId};moved=false});
+addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const d=e.clientX-p.x;if(Math.abs(d)>8){moved=true;arr=false;seen();stage.classList.add('drag')}if(moved){p.v=mix(p.v,e.clientX-p.l,.4);want=null;tx=cl(p.t-d/scale(cam),lo,hi)}p.l=e.clientX});
 const up=()=>{if(!p)return;if(moved)tx=cl(tx-p.v*11/scale(cam),lo,hi);p=null;stage.classList.remove('drag');setTimeout(()=>moved=false,30)};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+// біля вітрини: крамничка збільшується, поруч картка з коротким описом
+const LENS=el('div',{id:'lens'},'');LENS.append(el('div'));street.insertBefore(LENS,street.querySelector('.shop'));LENS.setAttribute('aria-hidden','true');
+const people=g=>{const f=g.facts.find(f=>f[0].startsWith('людей'));return f?(/\d/.test(f[1])?f[1]+' людей':f[1]):{petrovych:'команди по 3–5 людей',factory:'4 команди'}[g.id]||null},timing=g=>(g.facts.find(f=>f[0]==='тривалість')||[])[1]||null,fmt=g=>(g.facts.find(f=>f[0]==='формат')||[])[1]||'';
+let cand=-1,candT=0;
+function setCard(i){if(i===card)return;card=i;const C=$('card'),on=i>=0;LENS.classList.toggle('on',on);if(!on){C.classList.remove('on');overC=false;C.inert=true;return}
+ const g=G[i],q=Q[g.id],a=g.x0-8,w=g.x1-g.x0+16,y=628,h=1016-y;LENS.style.cssText=`left:${a}px;top:${y}px;width:${w}px;height:${h}px;transition:none`;LENS.classList.remove('on');
+ LENS.firstChild.replaceChildren(...SL.flatMap(([x,sw],k)=>x<a+w&&x+sw>a?[el('img',{src:`a/e${k}.webp`,alt:'',decoding:'sync'},`left:${x-a}px;top:${-y}px;width:${sw}px;height:${HH}px`)]:[]));
+ $('cdi').src=`a/${g.pics[0]}.webp`;$('cdk').textContent=KINDS[q.k]+(q.ny?', новорічна гра':'');$('cdh').textContent=g.title;$('cdt').textContent=g.tag;$('cdf').replaceChildren(...[[people(g),timing(g)].filter(Boolean).join(', '),fmt(g)].filter(Boolean).map(t=>el('li',{textContent:t})));$('cdb').setAttribute('aria-label',`Зайти в гру «${g.title}»`);C.inert=false;
+ const s=scale(cam),vx=W/2-cl(cam,W/2/s,WW-W/2/s)*s,z=col?1.06:1.22,mid=vx+(g.x0+g.x1)/2*s,half=w*s*z/2,cw=C.offsetWidth,ch=C.offsetHeight;LENS.style.setProperty('--lz',z);
+ if(!col){const rx=mid+half+10,lx=mid-half-10-cw,pad=12,canR=rx+cw<W-pad,canL=lx>pad,right=canR&&(!canL||(came?came>0:mid<=W/2));C.style.left=(canR||canL?right?rx:lx:mid<W/2?W-cw-pad:pad)+'px';C.style.top=cl(H-(HH-815)*s-ch/2,12,Math.max(12,H-ch-12))+'px';C.style.setProperty('--fx',right?'-22px':'22px')}
+ void LENS.offsetWidth;LENS.style.transition='';LENS.classList.add('on');C.classList.add('on')}
+let came=0,lastX=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const d=e.clientX-lastX;if(Math.abs(d)>3){came=d>0?-1:1;lastX=e.clientX}}},{passive:true});
+$('card').inert=true;$('card').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')overC=true});$('card').addEventListener('pointerleave',()=>overC=false);
+$('cdb').onclick=()=>{if(card>=0)enter(card)};$('cdc').onclick=()=>openAf(1);
+function near_(t,s){const off=Math.abs(cam-HOME)>210;$('intro').classList.toggle('off',off);$('eL').classList.toggle('on',off&&tx>lo+30);$('eR').classList.toggle('on',off&&tx<hi-30);
+ if(busy||zoom||walking||hold&&hold.on||p&&moved||Math.abs(cam-tx)>14||$('af').open||$('pl').open){cand=-1;if(!$('af').open)setCard(-1);return}
+ let c=-1;if(overC&&card>=0||card>=0&&$('card').contains(document.activeElement)&&$('card').querySelector(':focus-visible'))c=card;else if(hov>=0)c=hov;else if(arr&&want!==null)c=want;else if(col&&off){const n=near();if(Math.abs(cl(G[n].mid,lo,hi)-cam)<130)c=n}if(c===KI)c=-1;
+ if(c!==cand){cand=c;candT=t}if(c!==card&&t-candT>(card<0?130:300))setCard(c)}
+const seen=()=>{$('hint').classList.add('gone')};
+$('cmpb').onclick=()=>openAf(1);
+const KINDS={together:'Уся команда разом',teams:'Змагання команд'};
 // афіші на вікнах каси
 const PL=$('pl'),POST=[{x:4394.5,t:'14 ігор для команд',tip:'14 ігор: відкрити афішу'},{x:4712.5,t:'Ваш вихід на сцену',tip:'Як замовити гру'}],PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
 let plk=0;function openPl(k){if(busy||moved||PL.open)return;plk=k;$('plt').textContent=POST[k].t;$('plo').className=k?'steps':'names';
  $('pll').textContent=k?'Дійові особи: ваша команда. Місце дії: Google Meet.':inside?'Натисніть на гру, і вона з’явиться у вашому квитку.':'Натисніть на гру, щоб зайти в її крамничку.';
  $('plo').replaceChildren(...(k?['Оберіть гру на вулиці або попросіть у касі допомогти з вибором.','Впишіть у квиток дату, скільки вас і як вам відповісти.','Ведуча отримає заявку, відповість вам і назве ціну.'].map(t=>{const l=el('li');l.append(el('span',{textContent:t}));return l}):G.map((g,i)=>({g,i})).filter(q=>q.i!==KI).map(({g,i})=>{const l=el('li');l.append(el('button',{textContent:g.title,onclick:()=>{PL.close();if(inside){$('fGame').value=g.title;$('fName').focus({preventScroll:true})}else{cam=tx=cl(g.mid,lo,hi);vel=0;enter(i)}}}));return l})));
- $('plb').textContent=k?(inside?'Заповнити квиток':'Замовити гру'):inside?'Допоможіть обрати':'Підібрати за часом і людьми';PL.showModal();PL.querySelector('.plp').scrollTop=0}
-$('plb').onclick=()=>{PL.close();if(inside){if(!plk)$('fGame').value=ANY;$('fName').focus({preventScroll:true})}else plk?goKasa():openAf()};$('plx').onclick=()=>PL.close();PL.onclick=e=>{if(e.target===PL)PL.close()};
+ $('plb').textContent=k?(inside?'Заповнити квиток':'Замовити гру'):inside?'Допоможіть обрати':'Підібрати за часом і людьми';PL.showModal();nav((inside?'kasa-plakat-':'plakat-')+(k+1));PL.querySelector('.plp').scrollTop=0}
+$('plb').onclick=()=>{PL.close();if(inside){if(!plk)$('fGame').value=ANY;$('fName').focus({preventScroll:true})}else plk?goKasa():openAf()};$('plx').onclick=()=>PL.close();PL.addEventListener('close',()=>{if(/plakat/.test(view())&&!routing&&!PL.open)history.back()});PL.onclick=e=>{if(e.target===PL)PL.close()};
 const mkPost=(q,k,css)=>{const b=el('button',{className:'post',innerHTML:'<i></i><b>'+PLUS+'</b>',onclick:()=>openPl(k)},css);b.setAttribute('aria-label',`${q.t}. Відкрити афішу`);return b};
 POST.forEach((q,k)=>{const b=mkPost(q,k,`left:${q.x}px;top:816px;width:51px;height:125px`);b.append(el('span',{className:'tip',textContent:q.tip}));street.append(b);q.in=mkPost(q,k,'');$('scene').append(q.in)});
 function posts(dx=0,dy=0){const[ox,oy,s]=kbox();POST.forEach((q,k)=>{const x=ox+(k?1669:1031)*s,t=$('ord').getBoundingClientRect();q.in.style.cssText=`left:${x}px;top:${oy+507*s}px;width:${102*s}px;height:${250*s}px`;q.in.style.visibility=!col&&x>t.right-4&&x+102*s<W?'':'hidden'})}
 $('go').onclick=()=>openAf();$('kas').onclick=()=>goKasa();
 // вказівники: на двох ліхтарях біля каси, на телефоні один двобічний стовпчик перед касою
-function walk(k){if(busy||moved)return;const n=near(tx);let m=near(cl(tx+k*W*.62/S1,lo,hi));if((m-n)*k<1)m=cl(n+k,0,N-1);to(m)}
-{const mk=(k,c,x,y,w,h)=>{const b=el('button',{className:'ptr '+c,onclick:()=>walk(k)},`left:${x}px;top:${y}px;width:${w}px;height:${h}px`);b.setAttribute('aria-label',k<0?'Іти вулицею ліворуч':'Іти вулицею праворуч');b.append(el('i'));street.append(b)};
+let hold=null,held=0;
+function walk(k){if(busy||moved||performance.now()-held<250)return;to(near(tx)+k)}
+function walker(b,k){b.onclick=()=>walk(k);b.addEventListener('pointerdown',e=>{if(!e.button&&!busy)hold={k,t:performance.now(),on:false}});b.addEventListener('contextmenu',e=>e.preventDefault())}
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>{if(!hold)return;const h=hold;hold=null;if(h.on){held=performance.now();let i=near(tx);if((cl(G[i].mid,lo,hi)-tx)*h.k<-60)i=cl(i+h.k,0,N-1);to(i)}}));
+walker($('eL'),-1);walker($('eR'),1);
+{const mk=(k,c,x,y,w,h)=>{const b=el('button',{className:'ptr '+c},`left:${x}px;top:${y}px;width:${w}px;height:${h}px`);b.setAttribute('aria-label',k<0?'Іти вулицею ліворуч':'Іти вулицею праворуч');b.append(el('i'));walker(b,k);street.append(b)};
 mk(-1,'l',3817,794,240,57);mk(1,'r',5098,794,240,57);street.append(el('img',{src:'a/pokazhchyk2.webp',alt:'',className:'pst'},`left:${HOME-260}px;top:1000px;width:520px;height:190px`));mk(-1,'l ph',HOME-245,1060,240,57);mk(1,'r ph',HOME+5,1060,240,57)}
 
 addEventListener('keydown',e=>{if(under||$('af').open||PL.open)return;if(inside){if(film&&e.key==='Escape')return film();if(e.key==='Escape')$('vbox').hidden?leave():stopV();if(e.key==='Tab'){const f=[...(film?$('film'):$('in')).querySelectorAll('button,input,select,textarea')].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length]?.focus()}return}
- if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='Home')to(KI);if(e.key==='End')to(N-1)});
+ if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='Escape'){arr=false;hov=-1;overC=false;setCard(-1)}if(e.key==='Home')to(KI);if(e.key==='End')to(N-1)});
 // вхід у гру
-const hist=u=>{try{history.replaceState(null,'',u)}catch(e){}};let inside=false,gi=0,flip=0;const wait=m=>new Promise(r=>setTimeout(r,still?0:m));
+// історія браузера: кожен екран має свою адресу, тому «Назад» і «Вперед» працюють самі
+const view=()=>decodeURIComponent(location.hash.slice(1)),base=()=>location.pathname+location.search;let D=0,routing=false;
+const put=(m,d,v)=>{try{history[m]({d},'',v?'#'+v:base());D=d;return true}catch(e){return false}};
+function nav(v){if(routing||view()===v)return;if(v)put('pushState',D+1,v);else if(D>0)history.go(-D);else put('replaceState',0,'')}
+function shown(){if(PL.open)return(inside?'kasa-plakat-':'plakat-')+(plk+1);if(AF.open)return cmpOn?'porivnyannya':'afisha';if(under)return'pidval';return inside?G[gi].id:''}
+const known=v=>G.some(g=>g.id===v)||/^(afisha|porivnyannya|pidval|(kasa-)?plakat-[12])$/.test(v)?v:'';
+async function route(){if(routing)return;routing=true;try{for(let n=0;n<12;n++){film?.();while(busy){await wait_(40);film?.()}const a=shown(),b=known(view());if(a===b)break;
+ if(PL.open){PL.close();continue}
+ if(AF.open){if(/^(afisha|por)/.test(b)){mode(b!=='afisha');continue}AF.close();continue}
+ if(under){await up_();continue}
+ stopV(true);const m=/^(kasa-)?plakat-([12])$/.exec(b);
+ if(!b){await leave();continue}
+ if(m&&!!m[1]===(inside&&gi===KI)&&!!m[1]===inside){openPl(m[2]-1);continue}
+ const k=m&&m[1]?KI:G.findIndex(g=>g.id===b);
+ if(k>=0){if(inside)await swap(k,$('want'));else{cam=tx=cl(G[k].mid,lo,hi);vel=0;await enter(k)}continue}
+ if(inside){drop();if(/^(afisha|por)/.test(b))openAf(b!=='afisha');continue}
+ if(b==='pidval')await down();else openAf(b!=='afisha')}}finally{routing=false;if(known(view())!==shown()&&!again){again=true;await route();again=false}}}
+let again=false;const wait_=m=>new Promise(r=>setTimeout(r,m));
+addEventListener('popstate',()=>{const d=history.state?.d;if(d===undefined)put('replaceState',view()?D+1:0,view());else D=d;route()});
+// тихо повернутися на вулицю, коли зверху одразу відкривається афіша
+function drop(){$('in').classList.remove('on','open');inside=false;stage.inert=false;stage.classList.remove('hush');PI_.className='';cam=tx=cl(G[gi].mid,lo,hi);vel=0}
+let inside=false,gi=0,flip=0;const wait=m=>new Promise(r=>setTimeout(r,still?0:m));
 function anim(a,b,ms){return new Promise(r=>{if(still){zoom.k=b;return r()}const t0=performance.now();(function f(t){const q=cl((t-t0)/ms,0,1);zoom.k=mix(a,b,q);q<1?requestAnimationFrame(f):r()})(t0)})}
-const KINDS={together:'Уся команда разом',teams:'Змагання команд'},pics={};let pic=0;
+const pics={};let pic=0;
 function load(n){return pics[n]||=new Promise(r=>{const im=new Image();im.onload=()=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>r(im));im.onerror=()=>{delete pics[n];r(null)};im.src=`a/${n}.webp`})}
 const kbox=()=>{const s=Math.max(W/2000,H/1125);return[(W-2000*s)*(col?.72:1),(H-1125*s)*.4,s]};
 const sheet=c=>{const D=Math.min(devicePixelRatio||1,2,Math.sqrt(4e6/(W*H)));c.width=Math.round(W*D);c.height=Math.round(H*D);const x=c.getContext('2d');x.setTransform(D,0,0,D,0,0);x.imageSmoothingQuality='high';return x};
@@ -621,7 +700,7 @@ let showN=0;async function show(now){const k=++showN,i=gi,im=await load(G[i].pic
 const more=()=>{const t=$('txt');t.classList.toggle('more',t.scrollHeight-t.clientHeight-t.scrollTop>12)};$('txt').addEventListener('scroll',more,{passive:true});
 function place(){const s=$('side'),to=col?$('txt'):$('in');if(s.parentNode!==to)col?to.append(s):to.insertBefore(s,$('vbox'))}
 // вулиця такою, як її видно зараз
-function snap(){const c=document.createElement('canvas'),x=sheet(c),s=scale(cam),ox=W/2-cl(cam,W/2/s,WW-W/2/s)*s,oy=H-HH*s;street.querySelectorAll('img:not(.wet):not(.pst)').forEach((im,i)=>{const[l,w]=SL[i],a=ox+l*s;if(a<W&&a+w*s>0&&im.complete&&im.naturalWidth)x.drawImage(im,a,oy,w*s+.6,HH*s)});if(col){const m=street.querySelector('.pst');if(m.complete&&m.naturalWidth)x.drawImage(m,ox+(HOME-260)*s,oy+1000*s,520*s,190*s)}
+function snap(){const c=document.createElement('canvas'),x=sheet(c),s=scale(cam),ox=W/2-cl(cam,W/2/s,WW-W/2/s)*s,oy=H-HH*s;street.querySelectorAll(':scope>img:not(.wet):not(.pst)').forEach((im,i)=>{const[l,w]=SL[i],a=ox+l*s;if(a<W&&a+w*s>0&&im.complete&&im.naturalWidth)x.drawImage(im,a,oy,w*s+.6,HH*s)});if(col){const m=street.querySelector('.pst');if(m.complete&&m.naturalWidth)x.drawImage(m,ox+(HOME-260)*s,oy+1000*s,520*s,190*s)}
  x.fillStyle=grad(x,0,0,0,H,[0,'rgb(12 20 48/.5)'],[.42,'rgb(12 20 48/0)']);x.fillRect(0,0,W,H);x.fillStyle=grad(x,0,H,0,0,[0,'rgb(10 9 16/.5)'],[.09,'rgb(10 9 16/.24)'],[.17,'rgb(10 9 16/0)']);x.fillRect(0,0,W,H);return c}
 function fill(i){gi=i;const g=G[i],k=i===KI;$('in').classList.toggle('kasa',k);$('info').hidden=k;$('ord').hidden=!k;$('side').hidden=k;$('ord').scrollTop=0;$('in').setAttribute('aria-labelledby',k?'ot':'t');
  $('t').textContent=g.title;$('tag').textContent=g.tag;$('kind').textContent=k?'':KINDS[Q[g.id].k]+(Q[g.id].ny?', новорічна гра':'');$('about').replaceChildren(...(g.about||[]).map(t=>el('p',{textContent:t})));$('needs').replaceChildren(...(g.needs||[]).map(t=>el('li',{textContent:t})));$('txt').scrollTop=0;$('facts').replaceChildren(...g.facts.flatMap(([k,v])=>{const d=el('div');d.append(el('dd',{textContent:v}),el('dt',{textContent:k}));return d}));
@@ -647,27 +726,27 @@ const box=e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top,w:r.widt
 // хвиля від місця натискання; без WebGL або зі зменшеним рухом сцена просто проявляється
 const turn=(a,b,from,change)=>new Promise(r=>{let ok=false;if(!still&&window.wave)try{ok=wave(a(),b,from,()=>{change();r()})}catch(e){}if(!ok){change();$('in').classList.add('soft');setTimeout(()=>$('in').classList.remove('soft'),400);r()}});
 function opened(){$('in').classList.add('on');inside=true;stage.inert=true;requestAnimationFrame(()=>{posts();more();$('in').classList.add('open')})}
-async function enter(i,fast){if(busy)return;busy=true;const g=G[i];tx=cl(g.mid,lo,hi);want=i;fill(i);const ready=show(true);
- if(fast){await ready;opened();hist('#'+g.id);await wait(300);focusIn();busy=false;return}
+async function enter(i,fast){if(busy)return;busy=true;const g=G[i];arr=false;hov=-1;overC=false;setCard(-1);seen();nav(g.id);tx=cl(g.mid,lo,hi);want=i;fill(i);const ready=show(true);
+ if(fast){await ready;opened();await wait(300);focusIn();busy=false;return}
  stage.classList.add('hush');const s=S1,x0=cl(tx,W/2/s,WW-W/2/s),[a,b,z0,z1]=g.win;PI_.className='';say(i===KI?'До каси':'Зайти в гру');const pw=PI_.offsetWidth,ph=PI_.offsetHeight;
  PI_.style.left=cl(W/2+((a+b)/2-x0)*s-pw/2,12,W-pw-12)+'px';PI_.style.top=cl(H-(HH-(z0+z1)/2)*s-ph/2,12,H-ph-12)+'px';PI_.classList.add('on');
  await wait(260);say('Заходимо');PI_.classList.add('melt');const fm=filmReady(g),im=await Promise.race([ready,wait(6000)]),F=await fm;await wait(420);for(let n=0;n<20&&Math.abs(cam-tx)>1;n++)await wait(50);
  PI_.classList.add('ok');await wait(240);const from=box(PI_);setTimeout(()=>PI_.classList.add('bye'),still?0:260);
- if(F){let done;await turn(snap,F.c,from,()=>{done=filmPlay(F.f)});hist('#'+g.id);setTimeout(()=>PI_.className='',450);await done;filmOut();await wait(820);opened();await wait(600)}
- else{await turn(snap,im||$('s1'),from,opened);hist('#'+g.id);await wait(450);PI_.className=''}focusIn();busy=false}
+ if(F){let done;await turn(snap,F.c,from,()=>{done=filmPlay(F.f)});setTimeout(()=>PI_.className='',450);await done;filmOut();await wait(routing?0:820);opened();await wait(routing?0:600)}
+ else{await turn(snap,im||$('s1'),from,opened);await wait(450);PI_.className=''}focusIn();busy=false}
 // з гри одразу в касу
-async function swap(i,from){busy=true;const old=flip?$('s1'):$('s2'),copy=document.createElement('canvas');copy.width=old.width;copy.height=old.height;copy.getContext('2d').drawImage(old,0,0);const f=box(from);$('in').classList.remove('open');await wait(260);
+async function swap(i,from){busy=true;nav(G[i].id);const old=flip?$('s1'):$('s2'),copy=document.createElement('canvas');copy.width=old.width;copy.height=old.height;copy.getContext('2d').drawImage(old,0,0);const f=box(from);$('in').classList.remove('open');await wait(260);
  fill(i);await load(G[i].pics[0]);cam=tx=cl(G[i].mid,lo,hi);const next=paint(document.createElement('canvas'),i,await load(G[i].pics[0]));let sh;
- await turn(()=>copy,next,f,()=>{sh=show(true)});await sh;opened();hist('#'+G[i].id);await wait(400);focusIn();busy=false}
-async function leave(from){if(busy)return;busy=true;const f=from?.offsetParent?box(from):{x:W/2-60,y:H/2-28,w:120,h:56};cam=tx=cl(G[gi].mid,lo,hi);vel=0;$('in').classList.remove('open');await wait(240);
+ await turn(()=>copy,next,f,()=>{sh=show(true)});await sh;opened();await wait(400);focusIn();busy=false}
+async function leave(from){if(busy)return;busy=true;nav('');const f=from?.offsetParent?box(from):{x:W/2-60,y:H/2-28,w:120,h:56};cam=tx=cl(G[gi].mid,lo,hi);vel=0;$('in').classList.remove('open');await wait(240);
  const cur=flip?$('s1'):$('s2');const s=scale(cam),ox=W/2-cl(cam,W/2/s,WW-W/2/s)*s;street.style.transform=`translate3d(${ox}px,${H-HH*s}px,0) scale(${s})`;
- await turn(()=>cur,snap(),f,()=>{$('in').classList.remove('on');inside=false;stage.inert=false});stage.classList.remove('hush');hist(location.pathname+location.search);street.querySelectorAll('.shop:not(#hole)')[gi].focus({preventScroll:true});busy=false}
+ await turn(()=>cur,snap(),f,()=>{$('in').classList.remove('on');inside=false;stage.inert=false});stage.classList.remove('hush');street.querySelectorAll('.shop:not(#hole)')[gi].focus({preventScroll:true});busy=false}
 if(!still)setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>window.waveReady?.()),2500);
 const focusIn=()=>(gi===KI?$('fGame').value===ANY?$('fGame'):$('fName'):$('txt')).focus({preventScroll:true});
 $('out').onclick=$('out2').onclick=e=>leave(e.currentTarget);
 // каса
 const ANY='Допоможіть обрати';$('fGame').append(new Option(ANY,ANY),...G.filter(g=>g.id!=='kasa').map(g=>new Option(g.title,g.title)));
-async function goKasa(id){if(busy)return;if(id!=null)$('fGame').value=G[id].title;fresh();if(inside)return swap(KI,$('want'));
+async function goKasa(id){if(busy)return;nav('kasa');arr=false;setCard(-1);if(id!=null)$('fGame').value=G[id].title;fresh();if(inside)return swap(KI,$('want'));
  const far=Math.abs(cam-G[KI].mid);if(far>230){tx=G[KI].mid;await wait(Math.min(1500,500+far*.4))}enter(KI)}
 $('want').onclick=()=>goKasa(gi);
 function fresh(){if($('ord').classList.contains('sent')){$('ord').classList.remove('sent');$('ot').textContent='Замовити гру';$('fmsg').textContent=''}$('ftext').hidden=true}
@@ -680,17 +759,17 @@ $('req').onsubmit=async e=>{e.preventDefault();const B=$('send');if(B.disabled)r
  if(ok){$('ord').classList.add('sent');$('ot').textContent='Квиток замовлено';$('sg').textContent=d.game===ANY?'Гру допоможемо обрати':d.game;$('sd').textContent=[d.date.replace('T',' о '),d.people&&'людей: '+d.people].filter(Boolean).join(', ');M.textContent='Заявку надіслано. Ведуча напише вам: '+d.contact;e.target.reset();$('out2').focus();return}
  let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(err){}
  $('ftext').value=text;$('ftext').hidden=false;M.textContent=copied?'Заявка звідси не надіслалась, але її текст уже скопійовано. Вставте його в повідомлення ведучій.':'Заявка звідси не надіслалась. Скопіюйте текст нижче і надішліть ведучій.';$('ftext').scrollIntoView({block:'nearest'})};
-function stopV(){$('vbox').replaceChildren();$('vbox').hidden=true;$('vid').focus()}
-$('vid').onclick=()=>{const v=el('video',{src:`a/${G[gi].video}`,controls:true,autoplay:true,playsInline:true}),x=el('button',{id:'vx',className:'btn gold',textContent:'Закрити відео',onclick:stopV});$('vbox').append(v,x);$('vbox').hidden=false;x.focus()};
+function stopV(q){if($('vbox').hidden)return;$('vbox').replaceChildren();$('vbox').hidden=true;if(q!==true)$('vid').focus()}
+$('vid').onclick=()=>{const v=el('video',{src:`a/${G[gi].video}`,controls:true,autoplay:true,playsInline:true}),x=el('button',{id:'vx',className:'btn gold',textContent:'Закрити відео',onclick:()=>stopV()});$('vbox').append(v,x);$('vbox').hidden=false;x.focus()};
 
 
 // люк і біг під вулицею
 let under=false;const hole=el('button',{className:'shop',id:'hole',onclick:()=>{if(!moved)down()},onfocus:()=>{if(hole.matches(':focus-visible'))to(KI)}},`left:${4250-58}px;top:${1057-17}px;width:116px;height:34px`);hole.setAttribute('aria-label','Відкрити люк: коротка гра під вулицею');hole.append(el('span',{className:'tip',textContent:'Що там унизу?'}));hole.append(el('i',{},'position:absolute;inset:-14px -8px'));street.append(hole);
 const im=n=>{const i=new Image;i.src=`a/${n}.webp`;return i},cv=$('cv'),cx=cv.getContext('2d');let A=null,run=null;
 const KIND={crate:[1.0,.62],barrel:[.66,.95],tower:[1.0,.98]};
-async function down(){if(busy)return;busy=true;A=A||{tun:im('tunnel'),crate:im('ob_crate'),barrel:im('ob_barrel'),tower:im('ob_tower'),ladder:im('ob_ladder')};tx=HOME;zoom={x:4250,y:1057,f:Math.max(3,W/(125*S0)),k:0};$('intro').style.visibility='hidden';
+async function down(){if(busy)return;busy=true;nav('pidval');setCard(-1);A=A||{tun:im('tunnel'),crate:im('ob_crate'),barrel:im('ob_barrel'),tower:im('ob_tower'),ladder:im('ob_ladder')};tx=HOME;zoom={x:4250,y:1057,f:Math.max(3,W/(125*S0)),k:0};$('intro').style.visibility='hidden';
  setTimeout(()=>$('black').style.opacity=1,still?0:420);await anim(0,1,800);stage.inert=true;inside=under=true;$('under').hidden=false;reset();panel('Під вулицею','Кіт знає, де вихід. Перестрибуйте ящики й діжки: пробіл, стрілка вгору або дотик до екрана.','Бігти');$('black').style.opacity=0;busy=false;requestAnimationFrame(tick)}
-async function up_(sec){if(busy)return;busy=true;run.on=false;$('black').style.opacity=1;await wait(380);$('under').hidden=true;under=inside=false;stage.inert=false;cam=tx=HOME;$('black').style.opacity=0;await anim(1,0,900);zoom=null;$('intro').style.visibility='';hole.focus({preventScroll:true});busy=false;
+async function up_(sec){if(busy)return;busy=true;nav('');run.on=false;$('black').style.opacity=1;await wait(380);$('under').hidden=true;under=inside=false;stage.inert=false;cam=tx=HOME;$('black').style.opacity=0;await anim(1,0,900);zoom=null;$('intro').style.visibility='';hole.focus({preventScroll:true});busy=false;
  if(sec){toast(`Ви знайшли вихід за ${sec} с. Знову на вулиці!`)}}
 function toast(t){const e=el('p',{id:'toast',textContent:t});e.setAttribute('role','status');$('toast')?.remove();document.body.append(e);setTimeout(()=>e.remove(),5200)}
 function panel(h,t,b){$('ut').textContent=h;$('up').textContent=t;$('ugo').textContent=b;$('upan').hidden=false;$('ugo').focus({preventScroll:true})}
@@ -735,21 +814,28 @@ function cat(c,x,y,k,o){c.save();c.translate(x,y);c.scale(k,k);const run_=o.ph!=
  c.fillStyle='#ffd257';c.beginPath();c.ellipse(hx+.065,hy-.012,.026,.03,.1,0,7);c.fill();c.fillStyle='#120c0a';c.beginPath();c.ellipse(hx+.071,hy-.012,.008,.025,.05,0,7);c.fill();
  c.strokeStyle='rgb(255 226 180/.5)';c.lineWidth=.006;for(const q of[-.02,.02,.055]){c.beginPath();c.moveTo(hx+.12,hy+.05);c.lineTo(hx+.27,hy+.03+q*1.6);c.stroke()}c.restore()}
 // афішна тумба
-let kind='';const AF=$('af'),ex=x=>x[0]===x[1]?x[0]:x.join('–');
-function openAf(){if(busy||inside||AF.open)return;posters();AF.showModal();AF.scrollTop=0;hist('#afisha')}
+let kind='',cmpOn=false;const AF=$('af'),ex=x=>x[0]===x[1]?x[0]:x.join('–');
+function mode(m){cmpOn=!!m;[...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.m===cmpOn));$('posters').hidden=cmpOn;posters()}
+$('mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode(b.dataset.m);if(!routing)put('replaceState',D,cmpOn?'porivnyannya':'afisha')};
+function openAf(m){if(busy||inside||AF.open)return;mode(m===true||m===1);AF.showModal();AF.scrollTop=0;nav(cmpOn?'porivnyannya':'afisha')}
 function posters(){const n=+$('qPpl').value,t=+$('qMin').value,L=G.map((g,i)=>({g,i,q:Q[g.id]})).filter(({q})=>q&&(!kind||(kind==='ny'?q.ny:q.k===kind))&&!(n&&q.p&&(n<q.p[0]||n>q.p[1]))&&!(t&&q.m&&q.m[0]>t)),un=({q})=>(n&&!q.p?1:0)+(t&&!q.m?1:0);L.sort((a,b)=>un(a)-un(b));
  $('cnt').textContent=L.length?`Підходить ігор: ${L.length}`:'';$('none').hidden=!!L.length;
- $('posters').replaceChildren(...L.map(({g,i,q})=>{const li=el('li',{className:'po'}),d=el('div'),r=el('p',{className:'row'}),ppl=(g.facts.find(f=>f[0]==='Скільки людей')||[])[1];
+ $('posters').replaceChildren(...L.map(({g,i,q})=>{const li=el('li',{className:'po'}),d=el('div'),r=el('p',{className:'row'}),ppl=people(g);
   const go=(c,x,f)=>{const b=el('button',{className:'btn '+c,textContent:x,onclick:()=>{AF.close();f()}});b.setAttribute('aria-label',`${x}: ${g.title}`);return b};
   r.append(go('in','Зайти в гру',()=>{cam=tx=cl(g.mid,lo,hi);vel=0;enter(i)}),go('or','Замовити',()=>{if($('qPpl').value)$('fPpl').value=$('qPpl').value;goKasa(i)}));
-  d.append(el('h3',{textContent:g.title}),el('p',{className:'fx',textContent:[ppl?(/\d/.test(ppl)?ppl+' людей':ppl):'кількість людей уточнимо',q.m?ex(q.m)+' хв':'час уточнимо'].join(', ')}),el('p',{textContent:g.tag}),r);
-  li.append(el('img',{src:`a/${g.pics[0]}.webp`,alt:'',loading:'lazy'}),d);return li}))}
+  d.append(el('h3',{textContent:g.title}),el('p',{className:'fx',textContent:[ppl||'кількість людей уточнимо',timing(g)||'час уточнимо'].join(', ')}),el('p',{textContent:g.tag}),r);
+  li.append(el('img',{src:`a/${g.pics[0]}.webp`,alt:'',loading:'lazy'}),d);return li}));
+ $('cmp').hidden=!cmpOn||!L.length;if(cmpOn){const T=el('table'),h=el('tr'),b=el('tbody'),th=el('thead');['Гра','Про що','Скільки людей','Скільки часу','Де граємо','Як граємо','Що потрібно',''].forEach(t=>{const c=el('th',{textContent:t});c.scope='col';h.append(c)});th.append(h);
+  L.forEach(({g,i,q})=>{const tr=el('tr'),n=el('th'),td=(t,c='')=>{const x=el('td',{className:c});typeof t==='string'?x.textContent=t:x.append(t);tr.append(x)},P=people(g),M=timing(g),u=el('ul'),ac=el('div',{className:'b'});n.scope='row';n.append(el('img',{src:`a/${g.pics[0]}.webp`,alt:'',loading:'lazy'}),el('b',{textContent:g.title}));tr.append(n);u.append(...g.needs.map(t=>el('li',{textContent:t})));
+   const go=(c,x,f)=>{const b=el('button',{className:'btn '+c,textContent:x,onclick:()=>{AF.close();f()}});b.setAttribute('aria-label',`${x}: ${g.title}`);return b};
+   ac.append(go('in','Зайти в гру',()=>{cam=tx=cl(g.mid,lo,hi);vel=0;enter(i)}),go('or','Замовити',()=>{if($('qPpl').value)$('fPpl').value=$('qPpl').value;goKasa(i)}));
+   td(g.tag,'a');td(P||'уточнимо',P?'n':'q');td(M||'уточнимо',M?'n':'q');td(fmt(g));td(KINDS[q.k]+(q.ny?', новорічна':''));td(u);td(ac);b.append(tr)});T.append(th,b);$('cmp').replaceChildren(T)}}
 $('flt').onsubmit=e=>e.preventDefault();$('qPpl').oninput=$('qMin').onchange=posters;
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.f;[...$('chips').children].forEach(c=>c.setAttribute('aria-pressed',c===b));posters()};
 $('afx').onclick=()=>AF.close();$('noneK').onclick=()=>{AF.close();$('fGame').value=ANY;if($('qPpl').value)$('fPpl').value=$('qPpl').value;goKasa()};
-AF.addEventListener('close',()=>{if(location.hash==='#afisha')hist(location.pathname+location.search)});
+AF.addEventListener('close',()=>{if(/^(afisha|por)/.test(view())&&!routing&&!AF.open)history.back()});
 if(REVIEWS.length){$('rev').hidden=false;$('revs').append(...REVIEWS.map(v=>{const f=el('figure');f.append(el('blockquote',{textContent:v.text}),el('figcaption',{textContent:v.who}));return f}))}
-addEventListener('resize',()=>{size();place();if(inside)show(true);posts()});size();place();if(location.hash==='#afisha')openAf();const h=G.findIndex(g=>'#'+g.id===location.hash);if(h>=0){cam=tx=cl(G[h].mid,lo,hi);enter(h,true)}document.fonts?.ready.then(()=>size());requestAnimationFrame(frame);
+addEventListener('resize',()=>{size();place();if(inside)show(true);posts()});size();place();D=history.state?.d||0;{const v=known(view());if(v){if(!D){put('replaceState',0,'');put('pushState',1,v)}const h=G.findIndex(g=>g.id===(v.startsWith('kasa')?'kasa':v));if(h>=0){cam=tx=cl(G[h].mid,lo,hi);routing=true;enter(h,true).then(()=>{routing=false;route()})}else route()}else if(D)D=0}document.fonts?.ready.then(()=>size());requestAnimationFrame(frame);
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>
